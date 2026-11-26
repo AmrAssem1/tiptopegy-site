@@ -3,138 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TipTop · Soft Ice Cream Solutions, Egypt</title>
-<meta name="description" content="TipTop: soft ice cream machines, premium powders and add-ons for cafés and restaurants in Egypt. We Cool, You Rule!">
-<meta name="theme-color" content="#0c1a3a">
+<title>TipTop · Soft ice cream solutions</title>
+<meta name="description" content="TipTop supplies soft ice cream machines on consignment or for sale, premium soft serve powders, training and maintenance in Egypt.">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-/* the company profile's own fonts: Pacifico (script), Baloo (headings), Montserrat (text) */
-@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
-@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
-/* colours taken from the TipTop company profile: deep navy fading to dusty rose, pink and cream highlights */
-:root{--navy:#0c1a3a;--navy2:#1c2546;--mauve:#9d8387;--rose:#bb9997;--pink:#eaa3ab;--cream:#f2dfae;--white:#fffaf3;--soft:#d9d3e3;
-  --gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px));color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--navy);color:var(--white);font:500 15.5px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
-.script{font-family:Pacifico,"Brush Script MT",cursive;font-weight:400}
-.bold{font-family:Baloo,"Arial Rounded MT Bold",Montserrat,sans-serif;font-weight:800;letter-spacing:-.01em}
-
-/* hero: the cones photo from the profile cover */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;
-  background:linear-gradient(90deg,#0c1a3af2 0%,#0c1a3ad9 34%,#0c1a3a59 62%,#0c1a3a26 100%),url(hero.jpg) center right/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--navy));pointer-events:none}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:max(22px,env(safe-area-inset-top,0px));position:relative;z-index:1}
-header img{height:72px;width:auto;display:block}
-.hero-body{flex:1;display:flex;align-items:center;position:relative;z-index:1;padding-bottom:90px}
-.hero>.wrap,.hero-body>.wrap{width:100%}
-.hero-text{max-width:720px}
-.hero .script{font-size:clamp(38px,6vw,72px);line-height:1.2;margin:0 0 18px;color:var(--white);text-shadow:0 4px 30px #0006}
-.hero h2{font-size:clamp(30px,4.2vw,52px);line-height:1.02;margin:0 0 16px}
-.hero h2 span{color:var(--pink)}
-.hero p{max-width:600px;font-size:clamp(16px,1.5vw,19px);color:var(--soft);max-width:34em;margin:0 0 22px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px}
-.btn.p{background:var(--pink);color:var(--navy)}
-.btn.p:hover{background:var(--cream)}
-.btn.g{border:1px solid #ffffff59}
-.btn.g:hover{border-color:var(--cream);color:var(--cream)}
-
-/* what we offer: navy to dusty rose, like the profile pages */
-.offer{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 45%,var(--mauve) 100%);padding:clamp(56px,9vw,110px) 0}
-.offer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.kicker{display:block;font-size:clamp(30px,4vw,48px);color:var(--pink);line-height:1.25;margin-bottom:4px}
-.offer h3{font-size:clamp(28px,3.4vw,42px);margin:0 0 6px;color:var(--cream);line-height:1.05}
-.offer .sub{font-size:clamp(17px,2vw,23px);margin:0 0 26px;color:var(--white);line-height:1.5}
-ol.list{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:n}
-ol.list li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;align-items:start}
-ol.list li::before{content:counter(n);grid-row:span 2;font-family:Baloo,sans-serif;font-weight:800;font-size:38px;line-height:1;color:var(--cream)}
-ol.list b{font-family:Baloo,sans-serif;font-weight:700;font-size:19px;color:var(--pink);line-height:1.2}
-ol.list span{color:var(--soft);font-size:15px}
-.photo{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px #0008;aspect-ratio:4/3;max-width:100%}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.closing{margin:26px 0 0;font-weight:500;color:var(--white)}
-
-/* contact */
-.contact{background:linear-gradient(180deg,var(--mauve) 0%,var(--rose) 100%);padding:clamp(48px,7vw,84px) 0;color:var(--navy)}
-.contact h3{font-size:clamp(34px,4vw,50px);margin:0 0 22px;line-height:1}
-.contact h3 .script{color:var(--white);font-size:.95em;margin-right:10px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card{background:#fffaf3d9;border-radius:16px;padding:16px 18px;min-width:0}
-.card small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b5560;margin-bottom:4px}
-.card a{display:block;text-decoration:none;font-weight:500;font-size:16px;color:var(--navy);overflow-wrap:anywhere}
-.card a:hover{text-decoration:underline}
-footer{background:var(--navy);color:#b9b6cb;font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding-top:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
-footer .script{color:var(--pink);font-size:16px}
-
-@media (max-width:860px){
-  .hero{background:linear-gradient(180deg,#0c1a3a59 0%,#0c1a3a40 30%,#0c1a3ad9 58%,#0c1a3af5 100%),url(hero.jpg) 30% center/cover no-repeat}
-  .hero-body{align-items:flex-end}
-  header img{height:58px}
-  .offer-grid{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr 1fr}
-}
-@media (max-width:460px){.cards{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
-<section class="hero">
-  <div class="wrap"><header>
-    <a href="./" aria-label="TipTop home"><img src="logo-light.png" alt="TipTop" width="78" height="72"></a>
-  </header></div>
-  <div class="hero-body"><div class="wrap"><div class="hero-text">
-    <h1 class="script">We Cool, You Rule!</h1>
-    <h2 class="bold">Soft ice cream <span>solutions</span></h2>
-    <p>Soft ice cream solutions for cafés, restaurants and shops of every size: free machines, premium powders, training, maintenance and everything to serve the perfect cone.</p>
-    <div class="cta">
-      <a class="btn p" href="offer.html">What we offer</a>
-      <a class="btn g" href="#contact">Partner with us</a>
-    </div>
-  </div></div></div>
-</section>
-
-<section class="offer" id="offer">
-  <div class="wrap offer-grid">
-    <div>
-      <span class="kicker script">What we Offer!</span>
-      <h3 class="bold">More Than Just Ice Cream</h3>
-      <p class="sub script">We empower your journey to launch and thrive in the soft serve business.</p>
-      <ol class="list">
-        <li><b>Free Machine Provision</b><span>Start your soft ice cream journey with our top-tier machines at no cost.</span></li>
-        <li><b>Comprehensive Training</b><span>Master machine operation and soft serve skills with our expert guidance.</span></li>
-        <li><b>Hassle-Free Maintenance</b><span>We handle regular upkeep, so you can focus on delighting customers.</span></li>
-        <li><b>Premium Ingredient Supplies</b><span>Top-quality powders with a flexible withdrawal plan.</span></li>
-        <li><b>Diverse Add-Ons</b><span>Cones, biscuits, sauces and cups to expand your menu.</span></li>
-      </ol>
-      <p class="closing">Let’s partner up and turn every scoop into a memorable experience!</p>
-      <p style="margin:18px 0 0"><a class="btn p" href="offer.html" style="display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;background:var(--pink);color:var(--navy)">Machines, deals &amp; flavors →</a></p>
-    </div>
-    <div class="photo"><img src="machine.jpg" alt="A TipTop soft ice cream machine" loading="lazy" width="1400" height="720"></div>
+<div class="announce" aria-live="polite"><div class="wrap">
+  <button type="button" id="aPrev" aria-label="Previous message">‹</button>
+  <p id="aText">Get a soft serve machine at no charge with our consignment deal</p>
+  <button type="button" id="aNext" aria-label="Next message">›</button>
+</div></div>
+<header class="top"><div class="wrap">
+  <button class="menu-btn" type="button" id="menuOpen" aria-label="Open menu"><span></span><b>Menu</b></button>
+  <a class="logo" href="index.html" aria-label="TipTop home"><img src="logo.png" alt="TipTop" width="640" height="592"></a>
+  <nav><a class="link" href="offer.html#machines">Machines</a><a class="link" href="offer.html#flavors">Flavors</a><a class="btn dark small" href="index.html#contact">Partner with us</a></nav>
+</div></header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <div class="panel" role="dialog" aria-label="Menu">
+    <button class="close" type="button" data-close aria-label="Close menu">×</button>
+    <a href="index.html">Home</a>
+    <a href="offer.html">What we offer</a>
+    <a href="offer.html#machines">Machines</a>
+    <a href="offer.html#deals">Deals</a>
+    <a href="offer.html#flavors">Flavors</a>
+    <a href="index.html#brands">Brands we serve</a>
+    <a href="index.html#contact">Partner with us</a>
   </div>
-</section>
+</div>
+<main>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h3 class="bold"><span class="script">Contact</span>Us</h3>
-    <div class="cards">
-      <div class="card"><small>Egypt</small><a href="tel:+201016323631">010 1632 3631</a><a href="tel:+201503119028">015 0311 9028</a></div>
-      <div class="card"><small>UAE</small><a href="tel:+971542453956">+971 54 245 3956</a></div>
-      <div class="card"><small>Syria</small><a href="tel:+963988080083">+963 988 080 083</a></div>
-      <div class="card"><small>Email</small><a href="mailto:a.assem@tiptopegy.com">a.assem@tiptopegy.com</a></div>
+<section class="hero"><div class="wrap">
+  <div class="hero-card"><div class="hero-in">
+    <span class="script">We Cool, You Rule!</span>
+    <h1>Soft ice cream solutions for your business</h1>
+    <p>Machines, premium powders, training and maintenance: everything you need to serve great soft serve.</p>
+    <div class="btns"><a class="btn light" href="offer.html">What we offer</a><a class="btn ghost" href="#contact">Partner with us</a></div>
+  </div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Why TipTop</span><h2>More than just ice cream</h2></div></div>
+  <div class="benefits"><div class="benefit"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="13" rx="2"/><path d="M9 15v3h6v-3M12 18v3M8 6h8M8 9h5"/></svg></div><h3>Free machine provision</h3><p>Start your soft ice cream journey with our top-tier machines at no cost.</p></div><div class="benefit"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2.5 9 2.5 12 0v-5"/></svg></div><h3>Comprehensive training</h3><p>Master machine operation and soft serve skills with our expert guidance.</p></div><div class="benefit"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><h3>Hassle-free maintenance</h3><p>We handle regular upkeep, so you can focus on delighting customers.</p></div><div class="benefit"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 18H5z"/><path d="M9 7a3 3 0 0 0 6 0"/></svg></div><h3>Premium ingredient supplies</h3><p>Top-quality powders with a flexible withdrawal plan.</p></div><div class="benefit"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 12 5-12"/><path d="M6 10a6 6 0 0 1 12 0z"/><path d="M9 5a3 3 0 0 1 6 0"/></svg></div><h3>Diverse add-ons</h3><p>Cones, biscuits, sauces and cups to expand your menu.</p></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Machines</span><h2>Pick the right machine</h2></div><a class="btn light small" href="offer.html#machines">All machines</a></div>
+  <div class="cards"><a class="pcard" href="offer.html#machines" data-m="0"><div class="pimg"><span class="badge">On consignment or to buy</span><img src="img/machine-floor.webp" alt="TipTop floor machine" loading="lazy"></div><h3>Floor Machine</h3><div class="meta">Dimensions: 560 × 760 × 1350 mm</div><span class="more">See details</span></a><a class="pcard" href="offer.html#machines" data-m="1"><div class="pimg"><span class="badge">On consignment or to buy</span><img src="img/machine-counter.webp" alt="TipTop over counter machine" loading="lazy"></div><h3>Over Counter Machine</h3><div class="meta">Dimensions: 760 × 555 × 780 mm</div><span class="more">See details</span></a><a class="pcard" href="offer.html#machines" data-m="2"><div class="pimg"><span class="badge">Compact, 12 L per hour</span><img src="img/machine-onehand.webp" alt="TipTop one hand machine" loading="lazy"></div><h3>One Hand Machine</h3><div class="meta">Dimensions: 650 × 230 × 720 mm</div><span class="more">See details</span></a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Two ways to start</span><h2>Choose your deal</h2></div><a class="btn light small" href="offer.html#deals">Full deal details</a></div>
+  <div class="deals">
+    <a class="deal" href="offer.html#deals" style="text-decoration:none"><span class="tag">Machine at no charge</span><h3>On-consignment machine</h3><p style="margin:0;color:var(--muted)">We install the machine, clean it and maintain it every month. You order a monthly minimum of TipTop powder.</p></a>
+    <a class="deal navy" href="offer.html#deals" style="text-decoration:none"><span class="tag">All-inclusive program</span><h3>Buy the machine</h3><p style="margin:0;color:#d9dbea">Own your machine with 100% of routine maintenance and spare parts covered by TipTop.</p></a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Our flavors</span><h2>Soft serve powders</h2><p class="lead">1 pack + 2 liters of water makes 30 scoops of 100 g.</p></div><a class="btn light small" href="offer.html#flavors">How to mix</a></div>
+  <div class="flv"><button class="pcard" type="button" data-zoom="img/flavor-vanilla.webp" data-alt="TipTop Vanilla soft serve powder bag"><div class="pimg"><img src="img/flavor-vanilla-sm.webp" alt="TipTop Vanilla soft serve powder bag" loading="lazy"><span class="zoom">Tap to zoom</span></div><h3>Vanilla</h3><div class="meta">Net weight 960 g · The classic creamy vanilla soft serve.</div></button><button class="pcard" type="button" data-zoom="img/flavor-chocolate.webp" data-alt="TipTop Chocolate soft serve powder bag"><div class="pimg"><img src="img/flavor-chocolate-sm.webp" alt="TipTop Chocolate soft serve powder bag" loading="lazy"><span class="zoom">Tap to zoom</span></div><h3>Chocolate</h3><div class="meta">Net weight 900 g · Rich chocolate soft serve.</div></button><button class="pcard" type="button" data-zoom="img/flavor-milk.webp" data-alt="TipTop Milk soft serve powder bag"><div class="pimg"><img src="img/flavor-milk-sm.webp" alt="TipTop Milk soft serve powder bag" loading="lazy"><span class="zoom">Tap to zoom</span></div><h3>Milk</h3><div class="meta">Net weight 960 g · A milk base: add your own ingredients to make your own flavor.</div></button></div>
+</div></section>
+
+<section style="padding-top:0" id="brands"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Trusted by</span><h2>Brands we serve</h2></div><a class="btn light small" href="https://www.instagram.com/tiptopegy/" target="_blank" rel="noopener">See them on Instagram</a></div>
+  <div class="brands"><div class="brand"><img src="img/brands/drip-by-tortina.webp" alt="DRIP BY TORTINA logo" width="150" height="150" loading="lazy"><span>Drip by Tortina</span></div><div class="brand"><img src="img/brands/swirkies.webp" alt="SWIRKIES logo" width="150" height="150" loading="lazy"><span>Swirkies</span></div><div class="brand"><img src="img/brands/retro-burger.webp" alt="RETRO BURGER logo" width="150" height="150" loading="lazy"><span>Retro Burger</span></div><div class="brand"><img src="img/brands/willys.webp" alt="Willy’s logo" width="150" height="150" loading="lazy"><span>Willy’s</span></div><div class="brand"><img src="img/brands/tapioca.webp" alt="TAPIOCA logo" width="150" height="150" loading="lazy"><span>Tapioca</span></div><div class="brand"><img src="img/brands/oven-heaven.webp" alt="OVEN HEAVEN logo" width="150" height="150" loading="lazy"><span>Oven Heaven</span></div><div class="brand"><img src="img/brands/puffypops.webp" alt="PUFFYPOPS logo" width="150" height="150" loading="lazy"><span>Puffy Pops</span></div><div class="brand"><img src="img/brands/pit-stop.webp" alt="PIT STOP logo" width="150" height="150" loading="lazy"><span>Pit Stop</span></div><div class="brand"><img src="img/brands/retrobrew-eg.webp" alt="RETROBREW logo" width="150" height="150" loading="lazy"><span>Retro Brew</span></div><div class="brand"><img src="img/brands/meat-party.webp" alt="MEAT PARTY logo" width="150" height="150" loading="lazy"><span>Meat Party</span></div><div class="brand"><img src="img/brands/churrito.webp" alt="CHURRITO logo" width="150" height="150" loading="lazy"><span>Churrito</span></div><div class="brand"><img src="img/brands/ei8ht-oz.webp" alt="EI8HT OZ logo" width="150" height="150" loading="lazy"><span>EI8HT OZ</span></div><div class="brand"><img src="img/brands/bascota.webp" alt="BASCOTA logo" width="150" height="150" loading="lazy"><span>Bascota</span></div><div class="brand"><img src="img/brands/bubble.webp" alt="BUBBLE logo" width="150" height="150" loading="lazy"><span>Bubble</span></div></div>
+</div></section>
+
+<section style="padding-top:0" id="contact"><div class="wrap">
+  <div class="band">
+    <div><span class="eyebrow" style="color:#fbb6cb">Partner with us</span><h2>Ready to serve soft ice cream?</h2><p>Call or message us and our team will help you choose the machine and the deal that fit your place.</p></div>
+    <div class="contacts">
+      <a href="tel:+201016323631"><small>Egypt</small>010 1632 3631</a>
+      <a href="tel:+201503119028"><small>Egypt</small>015 0311 9028</a>
+      <a href="tel:+971542453956"><small>UAE</small>+971 54 245 3956</a>
+      <a href="tel:+963988080083"><small>Syria</small>+963 988 080 083</a>
+      <a href="mailto:a.assem@tiptopegy.com"><small>Email</small>a.assem@tiptopegy.com</a>
     </div>
   </div>
-</section>
-
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-label="Zoomed image"><button type="button" aria-label="Close">×</button><img alt=""></div>
+</main>
 <footer><div class="wrap">
-  <span>© 2026 TipTop · Soft ice cream solutions</span>
-  <span class="script">We Cool, You Rule!</span>
+  <div class="cols">
+    <div><a class="logo" href="index.html"><img src="logo.png" alt="TipTop" width="640" height="592"></a><p style="color:var(--muted);margin:0;max-width:34ch">Premium soft ice cream solutions: machines, powders, training and support.</p></div>
+    <div><h4>Explore</h4><a href="offer.html">What we offer</a><a href="offer.html#machines">Machines</a><a href="offer.html#deals">Deals</a><a href="offer.html#flavors">Flavors</a></div>
+    <div><h4>Contact</h4><a href="tel:+201016323631">010 1632 3631</a><a href="tel:+201503119028">015 0311 9028</a><a href="mailto:a.assem@tiptopegy.com">a.assem@tiptopegy.com</a></div>
+    <div><h4>Follow</h4><a href="https://www.instagram.com/tiptopegy/" target="_blank" rel="noopener">Instagram</a><a href="https://linktr.ee/tiptopegy" target="_blank" rel="noopener">All links</a></div>
+  </div>
+  <div class="copy"><span>© 2026 TipTop · Soft ice cream solutions</span><span class="script">We Cool, You Rule!</span></div>
 </div></footer>
+<script src="site.js?v=2"></script>
+
 </body>
 </html>
