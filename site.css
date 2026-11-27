@@ -295,3 +295,5 @@ footer .copy .script{color:var(--pink);font-size:16px}
   .heroband .hero-in p{margin-bottom:18px}
 }
 @media (max-width:700px){.serves-txt .script{font-size:18px;white-space:nowrap}.serves-num{font-size:32px}}
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:60;transition:transform .2s}
+.wa-float:hover{transform:scale(1.06)}
