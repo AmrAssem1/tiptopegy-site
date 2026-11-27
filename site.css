@@ -277,3 +277,21 @@ footer .copy .script{color:var(--pink);font-size:16px}
 .deal .mins{color:var(--ink)}
 .deal .mins th{color:var(--navy)}
 .deal .mins td{color:#3a4060}
+
+/* serves counter in hero */
+.serves{display:flex;align-items:center;gap:18px;margin:4px 0 28px;padding:14px 22px 14px 18px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff2e;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);width:fit-content;max-width:100%}
+.serves-num{display:flex;align-items:flex-start;font-family:"Montserrat",system-ui,sans-serif;font-weight:700;line-height:1;color:#fff;font-size:clamp(38px,4.6vw,54px);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.serves-plus{color:#f48fb1;font-size:.7em;margin-left:2px;transform:translateY(-.05em);transition:transform .4s}
+.serves-num.done .serves-plus{transform:translateY(-.05em) scale(1.15)}
+.serves-txt{display:flex;flex-direction:column;gap:4px;border-left:1px solid #ffffff40;padding-left:16px}
+.serves-txt .script{font-size:clamp(22px,2.2vw,28px);color:#fbd3dd;line-height:1.1;margin:0}
+.serves-sub{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#d6d9ea;font-weight:600}
+@media (max-width:700px){
+  .serves{width:100%;gap:14px;padding:12px 14px;margin:0 0 22px}
+  .serves-num{font-size:34px}
+  .serves-txt{padding-left:12px}
+  .serves-txt .script{font-size:20px}
+  .serves-sub{font-size:10.5px;letter-spacing:.06em}
+  .heroband .hero-in p{margin-bottom:18px}
+}
+@media (max-width:700px){.serves-txt .script{font-size:18px;white-space:nowrap}.serves-num{font-size:32px}}
