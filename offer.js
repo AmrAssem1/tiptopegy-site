@@ -1,9 +1,9 @@
 /* machine carousel: flips left or right with the arrows, the buttons below, the keyboard or a swipe */
 (function(){
   var M=[
-    {img:"img/machine-floor.webp",w:550,h:1200,name:"Floor Machine",alt:"TipTop floor soft serve machine",dim:"560 × 760 × 1350 mm",spec:"Model AH-25LR · 25–28 L/hour · 2150 W · 220 V"},
-    {img:"img/machine-counter.webp",w:905,h:1200,name:"Over Counter Machine",alt:"TipTop over counter soft serve machine",dim:"760 × 555 × 780 mm",spec:"Model AH-25TR · 25–28 L/hour · 2150 W · 220 V · 110 kg"},
-    {img:"img/machine-onehand.webp",w:447,h:1200,name:"One Hand Machine",alt:"TipTop one hand soft serve machine",dim:"650 × 230 × 720 mm",spec:"Model AH-M12 · 12 L/hour · 1200 W · 220 V · 50 kg"}
+    {img:"img/machine-floor.webp?v=10",w:550,h:1200,name:"Floor Machine",alt:"TipTop floor soft serve machine",dim:"560 × 760 × 1350 mm",spec:"Model AH-25LR · 25–28 L/hour · 2150 W · 220 V"},
+    {img:"img/machine-counter.webp?v=10",w:905,h:1200,name:"Over Counter Machine",alt:"TipTop over counter soft serve machine",dim:"760 × 555 × 780 mm",spec:"Model AH-25TR · 25–28 L/hour · 2150 W · 220 V · 110 kg"},
+    {img:"img/machine-onehand.webp?v=10",w:447,h:1200,name:"One Hand Machine",alt:"TipTop one hand soft serve machine",dim:"650 × 230 × 720 mm",spec:"Model AH-M12 · 12 L/hour · 1200 W · 220 V · 50 kg"}
   ],i=0,busy=false,card=document.getElementById("card"),dots=document.getElementById("dots");
   M.forEach(function(m){var p=new Image();p.src=m.img});
   function paint(){var m=M[i],im=document.getElementById("mimg");im.src=m.img;im.alt=m.alt;im.width=m.w;im.height=m.h;
