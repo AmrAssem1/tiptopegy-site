@@ -457,3 +457,28 @@ section:has(.drip-anchor){padding-top:clamp(60px,7vw,110px)!important}
 .q-crown{animation:crownFloat 5.5s ease-in-out infinite;transform-origin:50% 70%}
 @media (max-width:700px){.q-crown{animation:crownFloatM 5.5s ease-in-out infinite}}
 @media (prefers-reduced-motion:reduce){.drip-deco,.drip-side,.drip-top-m,.q-crown{animation:none}}
+/* machine full details panel */
+.mdet-btn{margin-top:14px}
+.mdet{position:fixed;inset:0;z-index:80;display:none}
+.mdet.open{display:block}
+.mdet-shade{position:absolute;inset:0;background:rgba(18,22,40,.55);backdrop-filter:blur(3px)}
+.mdet-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 32px));max-height:calc(100% - 40px);max-height:calc(100svh - 40px);overflow:auto;background:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.mdet-panel h3{margin:0 40px 14px 0;font-size:clamp(22px,2.6vw,28px)}
+.mdet-x{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.mdet-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.mdet-tabs button{font:600 14px Montserrat,sans-serif;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.mdet-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.mdet-dim{margin:0;text-align:center}
+.mdet-dim img{width:100%;max-height:62vh;max-height:62svh;object-fit:contain;height:auto}
+.mdet-dim figcaption{font-weight:700;color:var(--navy);margin-top:8px}
+.mdet-table{width:100%;border-collapse:collapse;font-size:15px}
+.mdet-table th,.mdet-table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.mdet-table th{width:42%;color:var(--muted);font-weight:600}
+.mdet-table tr:nth-child(odd){background:var(--card)}
+.mdet-mech{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:10px}
+.mdet-mech li{position:relative;padding-left:30px;line-height:1.5}
+.mdet-mech li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.mdet-video{width:100%;border-radius:16px;background:#000;display:block;max-height:52vh;max-height:52svh}
+@media (max-width:700px){.mdet-panel{top:auto;bottom:0;left:0;transform:none;width:100%;border-radius:22px 22px 0 0;max-height:92vh;max-height:92svh;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.mdet-table{font-size:14px}}
+.mdet-feat{display:grid;gap:14px}
+.mdet-feat img{width:100%;height:auto;display:block;border-radius:14px;background:#fff;border:1px solid var(--line)}
