@@ -446,3 +446,14 @@ section:has(.drip-anchor){padding-top:clamp(60px,7vw,110px)!important}
 .flv-bg{position:absolute;z-index:-1;left:50%;top:50%;width:min(1100px,96%);height:auto;transform:translate(-50%,-46%);opacity:.16;pointer-events:none;filter:saturate(.9)}
 @media (prefers-reduced-motion:reduce){.q-crown{animation:none}}
 @media (max-width:700px){.quality{padding-bottom:clamp(170px,48vw,210px);margin-bottom:0}.q-crown{top:auto;bottom:-46px;right:-6%;transform:none;width:68%;animation:none}.quality::before{display:none}.flv-bg{width:150%;left:60%;opacity:.2}}
+/* stronger, livelier movement for the vanilla drip and the chocolate crown */
+@keyframes dripSway{0%,100%{transform:translateX(-49%) translateY(0) scaleY(1) rotate(0)}35%{transform:translateX(-49%) translateY(4px) scaleY(1.09) rotate(-1.2deg)}70%{transform:translateX(-49%) translateY(8px) scaleY(1.14) rotate(1deg)}}
+@keyframes dripSway2{0%,100%{transform:translateY(0) scaleY(1) rotate(0)}35%{transform:translateY(4px) scaleY(1.09) rotate(-1.2deg)}70%{transform:translateY(8px) scaleY(1.14) rotate(1deg)}}
+.drip-deco,.drip-side,.drip-top-m{transform-origin:50% 0;animation-duration:5.5s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.drip-deco{animation-name:dripSway}
+.drip-side,.drip-top-m{animation-name:dripSway2}
+@keyframes crownFloat{0%,100%{transform:translateY(-38%) rotate(0) scale(1)}50%{transform:translateY(-47%) rotate(-4deg) scale(1.05)}}
+@keyframes crownFloatM{0%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-14px) rotate(-4deg) scale(1.05)}}
+.q-crown{animation:crownFloat 5.5s ease-in-out infinite;transform-origin:50% 70%}
+@media (max-width:700px){.q-crown{animation:crownFloatM 5.5s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.drip-deco,.drip-side,.drip-top-m,.q-crown{animation:none}}
