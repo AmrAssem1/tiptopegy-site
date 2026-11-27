@@ -371,3 +371,9 @@ footer .fcontact h4+.fsub{margin-top:2px}
   .hero-wrap .serves-sub{font-size:10px;letter-spacing:.13em}
 }
 @media (max-width:360px){.hero-wrap .serves-sub{white-space:normal}}
+/* single brands video (source chosen by screen size) */
+.bvideo{display:block!important}
+.bvideo video{width:100%;height:100%;object-fit:cover;display:block;background:#0c1a3a}
+.vplay{display:none!important}
+@media (max-width:700px){.bvideo{aspect-ratio:2/3;max-height:82vh;max-height:82svh;border-radius:20px}}
+@supports not (aspect-ratio:1){@media (max-width:700px){.bvideo{padding-top:150%}}}
