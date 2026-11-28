@@ -507,13 +507,13 @@ section:has(.drip-anchor){padding-top:clamp(60px,7vw,110px)!important}
 html.ar *{font-family:Cairo,Montserrat,Tahoma,sans-serif;letter-spacing:0!important}
 html.ar .script,html.ar .script *{font-family:Pacifico,Cairo,cursive}
 html.ar .serves-kicker,html.ar .hero-in .script{font-weight:700}
-html.ar .serves-num,html.ar a[href^="tel:"],html.ar .ct-tx b,html.ar .brands-count b{direction:ltr;unicode-bidi:isolate}
+html.ar .serves-num,html.ar .ct-tx b,html.ar .brands-count b{direction:ltr;unicode-bidi:isolate}
 html.ar .ct-tx b{display:block;text-align:right}
 html.ar .eyebrow{font-size:14px}
 html.ar h1,html.ar h2,html.ar h3{line-height:1.35}
 @media (max-width:700px){.lang-btn{padding:7px 10px;font-size:12px}.menu-btn b{display:none}}
 html.ar .script{unicode-bidi:plaintext}
-html.ar footer a[href*="wa.me"]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+html.ar footer a[href^="tel:"],html.ar footer a[href*="wa.me"],html.ar footer a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:block;text-align:right}
 /* Arabic: decorations move to the opposite side so they never sit on the text */
 html.ar .announce button{transform:scaleX(-1)}
 html.ar .deal-tornado{right:auto;left:2%}
@@ -527,3 +527,17 @@ html.ar .mdet-mech li{padding-left:0;padding-right:30px}
 html.ar .mdet-mech li::before{left:auto;right:0}
 @media (min-width:701px){html.ar .drip-side{right:auto;left:4%}}
 @media (max-width:700px){html.ar .deal-head{padding-right:0;padding-left:30%}html.ar .deal-tornado{left:-2%;right:auto}html.ar .q-crown{left:auto;right:-6%}}
+/* Arabic fixes: slogan on the left, moving logo bar, right-side icons, ticks, table and counter text */
+html.ar .hero-in .script{direction:ltr;unicode-bidi:isolate;text-align:left}
+@media (min-width:901px){html.ar .hero-wrap{position:relative}html.ar .hero-wrap .hero-in{position:static}html.ar .hero-in .script{position:absolute;left:0;top:clamp(40px,7vw,90px);margin:0}}
+html.ar .logobar{direction:ltr}
+html.ar .contacts.ct-grid .ct-tx small{align-self:flex-start}
+html.ar .ct-tx{text-align:right;align-items:stretch}
+html.ar .deal li{padding-left:0;padding-right:30px}
+html.ar .deal li::before{left:auto;right:0}
+html.ar .mins th,html.ar .mins td{text-align:right}
+html.ar .hero-wrap .serves{align-items:flex-start;text-align:right}
+html.ar .hero-wrap .serves-sub::before{margin-right:0;margin-left:10px}
+html.ar .hero-wrap .serves-plus{margin:.06em .06em 0 0}
+html.ar footer .copy .script{direction:ltr;unicode-bidi:isolate}
+@media (max-width:420px){html.ar .deal li{padding-left:0;padding-right:26px}}

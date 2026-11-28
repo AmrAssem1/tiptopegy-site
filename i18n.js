@@ -108,7 +108,7 @@
     "Our factory":"مصنعنا","Get directions on Google Maps":"افتح الموقع على خرائط جوجل",
     "Premium soft ice cream solutions: machines, powders, training and support.":"حلول متكاملة للسوفت آيس كريم: ماكينات، خامات، تدريب ودعم.",
     "Explore":"روابط سريعة","Contact":"تواصل معنا","Factory":"المصنع","Get directions":"الموقع على الخريطة","Follow":"تابعنا",
-    "© 2026 TipTop · Soft ice cream solutions":"© 2026 تيب توب · حلول السوفت آيس كريم",
+    "© 2026 TipTop · Soft ice cream solutions":"جميع الحقوق محفوظة لـ تيب توب © 2026",
     "Chat with TipTop on WhatsApp":"تحدث مع تيب توب على واتساب"
   };
   var root=document.documentElement,lang=null;
