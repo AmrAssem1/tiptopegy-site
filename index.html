@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://tiptopegy.com/img/og-share.jpg?v=1">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=23">
+<link rel="stylesheet" href="site.css?v=24">
 </head>
 <body>
 <div class="announce" aria-live="polite"><div class="wrap">
@@ -90,21 +90,23 @@
 
 <section style="padding-top:0" id="brands"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Trusted by</span><h2>Brands we serve</h2><p class="brands-count"><b>100+</b><span>brands serve TipTop across Egypt</span></p></div><a class="btn light small" href="https://www.instagram.com/tiptopegy/" target="_blank" rel="noopener">See them on Instagram</a></div>
-  <div class="bvideo"><video id="brandsVideo" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="img/tiptop-montage.jpg?v=6" aria-label="TipTop soft serve at the brands we serve">
+  <div class="bvideo"><button class="vtap" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><video id="brandsVideo" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="img/tiptop-montage.jpg?v=7" aria-label="TipTop soft serve at the brands we serve">
     <source src="img/tiptop-montage-m.mp4?v=2" type="video/mp4" media="(max-width: 700px)">
     <source src="img/tiptop-montage.mp4?v=7" type="video/mp4">
   </video></div>
   <script>(function(){var v=document.getElementById('brandsVideo');if(!v)return;var w=v.parentNode;
-if(window.matchMedia('(max-width:700px)').matches){w.classList.add('is-m');v.poster='img/tiptop-montage-m.jpg?v=2';}
+if(window.matchMedia('(max-width:700px)').matches){w.classList.add('is-m');v.poster='img/tiptop-montage-m.jpg?v=3';}
 v.muted=true;v.defaultMuted=true;
 var M='img/tiptop-montage-m.mp4?v=2',D='img/tiptop-montage.mp4?v=7',mq=window.matchMedia('(max-width:700px)');
 function want(){return mq.matches?M:D}
-function fix(){var u=want();if((v.currentSrc||'').indexOf(u.split('?')[0])<0||!v.currentSrc){v.querySelectorAll('source').forEach(function(s){s.remove()});v.src=u;w.classList.toggle('is-m',mq.matches);v.poster=mq.matches?'img/tiptop-montage-m.jpg?v=2':'img/tiptop-montage.jpg?v=6';v.load();go();}}
+function fix(){var u=want();if((v.currentSrc||'').indexOf(u.split('?')[0])<0||!v.currentSrc){v.querySelectorAll('source').forEach(function(s){s.remove()});v.src=u;w.classList.toggle('is-m',mq.matches);v.poster=mq.matches?'img/tiptop-montage-m.jpg?v=3':'img/tiptop-montage.jpg?v=7';v.load();go();}}
 v.querySelectorAll('source').forEach(function(s){s.remove()});v.src=want();
 v.addEventListener('loadedmetadata',function(){var tall=v.videoHeight>v.videoWidth;if(tall!==mq.matches)fix();});
 if(mq.addEventListener)mq.addEventListener('change',fix);else if(mq.addListener)mq.addListener(fix);
 var seen=false,started=false;
-function go(){if(!seen||!v.paused)return;if(!started){started=true;try{v.currentTime=0}catch(e){}}var p=v.play();if(p&&p.catch)p.catch(function(){});}
+function go(){if(!seen||!v.paused)return;if(!started){started=true;try{v.currentTime=0}catch(e){}}var p=v.play();if(p&&p.then)p.then(function(){w.classList.remove('vneed')},function(){w.classList.add('vneed')});}
+v.addEventListener('playing',function(){w.classList.add('vplaying');w.classList.remove('vneed')});
+w.querySelector('.vtap').addEventListener('click',function(){seen=true;var p=v.play();if(p&&p.catch)p.catch(function(){})});
 function stop(){if(!v.paused)v.pause();}
 ['loadedmetadata','loadeddata','canplay'].forEach(function(e){v.addEventListener(e,go);});
 ['touchstart','pointerdown','click','scroll'].forEach(function(e){window.addEventListener(e,go,{passive:true});});
