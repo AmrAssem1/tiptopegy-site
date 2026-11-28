@@ -482,3 +482,5 @@ section:has(.drip-anchor){padding-top:clamp(60px,7vw,110px)!important}
 @media (max-width:700px){.mdet-panel{top:auto;bottom:0;left:0;transform:none;width:100%;border-radius:22px 22px 0 0;max-height:92vh;max-height:92svh;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.mdet-table{font-size:14px}}
 .mdet-feat{display:grid;gap:14px}
 .mdet-feat img{width:100%;height:auto;display:block;border-radius:14px;background:#fff;border:1px solid var(--line)}
+/* each feature picture fits on screen under its title */
+.mdet-feat img{max-height:72vh;max-height:72svh;object-fit:contain}

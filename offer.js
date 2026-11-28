@@ -1,13 +1,13 @@
 /* machine carousel: flips left or right with the arrows, the buttons below, the keyboard or a swipe */
 (function(){
   var M=[
-    {img:"img/machine-floor.webp?v=10",w:550,h:1200,name:"Floor Machine",alt:"TipTop floor soft serve machine",dim:"555 × 760 × 1350 mm",spec:"Model AH-25LR · 25–28 L/hour · 2150 W · 220 V · 110 kg",key:"floor"},
-    {img:"img/machine-counter.webp?v=10",w:905,h:1200,name:"Over Counter Machine",alt:"TipTop over counter soft serve machine",dim:"555 × 760 × 780 mm",spec:"Model AH-25TR · 25–28 L/hour · 2150 W · 220 V · 100 kg",key:"counter"},
+    {img:"img/machine-floor.webp?v=11",w:550,h:1200,name:"Floor Machine",alt:"TipTop floor soft serve machine",dim:"555 × 760 × 1350 mm",spec:"Model AH-25LR · 25–28 L/hour · 2150 W · 220 V · 110 kg",key:"floor"},
+    {img:"img/machine-counter.webp?v=11",w:905,h:1200,name:"Over Counter Machine",alt:"TipTop over counter soft serve machine",dim:"555 × 760 × 780 mm",spec:"Model AH-25TR · 25–28 L/hour · 2150 W · 220 V · 100 kg",key:"counter"},
     {img:"img/machine-onehand.webp?v=10",w:447,h:1200,name:"One Hand Machine",alt:"TipTop one hand soft serve machine",dim:"650 × 230 × 720 mm",spec:"Model AH-M12 · 12–16 L/hour · 1200 W · 220 V · 50 kg",key:"onehand"}
   ],i=0,busy=false,card=document.getElementById("card"),dots=document.getElementById("dots");
   M.forEach(function(m){var p=new Image();p.src=m.img});
   function paint(){var m=M[i],im=document.getElementById("mimg");im.src=m.img;im.alt=m.alt;im.width=m.w;im.height=m.h;
-    document.getElementById("mname").textContent=m.name;document.getElementById("mdim").textContent="Dimensions: "+m.dim;document.getElementById("mspec").textContent=m.spec;
+    document.getElementById("mname").textContent=m.name;
     [].forEach.call(dots.children,function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false")})}
   function go(to,dir){if(busy||to===i)return;busy=true;card.className="card3d out-"+(dir>0?"l":"r");
     setTimeout(function(){i=(to+M.length)%M.length;paint();card.className="card3d in-"+(dir>0?"r":"l");void card.offsetWidth;card.className="card3d";setTimeout(function(){busy=false},330)},320)}
@@ -26,9 +26,9 @@
   var bigFeat=["three-flavors","pre-cooling","expansion-valve","material-alarm","one-click-cleaning","smart-display","evaporator-foaming","intelligent-alarm"];
   var bigMech=["Brand-new compressor.","Cone counter: shows how many cones of ice cream have been sold.","Digital display shows the progress of making the ice cream and its hardness.","Automatic wash system, easy to operate.","2 + 1 mixed flavors with fast cooling for high production.","CE approved."];
   var D={
-    floor:{name:"Floor Machine",dim:"img/dim-floor.webp?v=1",dimTxt:"555 × 760 × 1350 mm",feat:bigFeat,
+    floor:{name:"Floor Machine",dim:"img/dim-floor.webp?v=2",dimTxt:"555 × 760 × 1350 mm",feat:bigFeat,
       specs:big.concat([["Dimensions","555 × 760 × 1350 mm"],["Weight","110 kg"]]),mech:bigMech},
-    counter:{name:"Over Counter Machine",dim:"img/dim-counter.webp?v=1",dimTxt:"555 × 760 × 780 mm",feat:bigFeat,
+    counter:{name:"Over Counter Machine",dim:"img/dim-counter.webp?v=2",dimTxt:"555 × 760 × 780 mm",feat:bigFeat,
       specs:big.concat([["Dimensions","555 × 760 × 780 mm"],["Weight","100 kg"]]),mech:bigMech},
     onehand:{name:"One Hand Machine",dim:"img/dim-onehand.webp?v=1",dimTxt:"650 × 230 × 720 mm",feat:["onehand-features"],
       specs:[["Capacity","12–16 L/hour"],["Flavors","1 flavor"],["Rated power","1200 W"],["Voltage","220 V or 110 V"],["Refrigerant","R290 / R404a"],["Cooling","Air cooling"],["Control panel","LED screen"],["Housing","Stainless steel"],["Certification","CE"],["Dimensions","650 × 230 × 720 mm"],["Weight","50 kg"]],
@@ -44,7 +44,7 @@
     box.querySelectorAll("[data-t]").forEach(function(x){x.setAttribute("aria-selected",x.dataset.t===tab?"true":"false")});
     if(tab==="dim")h='<figure class="mdet-dim"><img src="'+m.dim+'" alt="'+esc(m.name)+' dimensions"><figcaption>'+m.dimTxt+'</figcaption></figure>';
     else if(tab==="spec")h='<table class="mdet-table"><tbody>'+m.specs.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table>';
-    else h='<div class="mdet-feat">'+m.feat.map(function(f){return '<img src="img/feat/'+f+'.webp?v=1" alt="'+esc(m.name)+': '+f.replace(/-/g," ")+'" loading="lazy">'}).join("")+'</div>';
+    else h='<div class="mdet-feat">'+m.feat.map(function(f){return '<img src="img/feat/'+f+'.webp?v=2" alt="'+esc(m.name)+': '+f.replace(/-/g," ")+'" loading="lazy">'}).join("")+'</div>';
     b.innerHTML=h;}
   function open(){var name=document.getElementById("mname").textContent;cur=Object.keys(D).filter(function(k){return D[k].name===name})[0]||"floor";tab="dim";
     box.querySelector("#mdetTitle").textContent=D[cur].name;draw();box.classList.add("open");box.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";box.querySelector(".mdet-x").focus()}
