@@ -100,7 +100,7 @@
     "Mix 10 min":"اخلط 10 دقائق","until smooth":"حتى يتجانس","= 30 scoops":"= 30 حصة","of 100 g soft serve":"100 جم للحصة",
     /* news */
     "TipTop news":"أخبار تيب توب","Latest news":"آخر الأخبار",
-    "Partnership":"شراكة","Coming soon":"قريبًا","New opening":"افتتاح جديد",
+    "Partnership":"شراكة","Coming soon":"قريبًا","New opening":"افتتاح جديد","End of February":"نهاية فبراير","Reserve yours":"احجز ماكينتك",
     "Willy's × Nutella: a first for the region":"ويليز × نوتيلا: الأولى من نوعها في المنطقة",
     "Willy's has teamed up with Ferrero in Nutella's first official collaboration with a local brand in the Middle East and North Africa. The result: Nutella and Kinder Bueno soft serve, made with TipTop's recipe and materials.":"أعلنت ويليز شراكتها مع فيريرو، في أول تعاون رسمي لنوتيلا مع علامة محلية في الشرق الأوسط وشمال أفريقيا. والنتيجة: سوفت آيس كريم نوتيلا وكيندر بوينو، بتركيبة وخامات تيب توب.",
     "New One Hand machines arrive at the end of February":"دفعة جديدة من ماكينات الذراع الواحد نهاية فبراير",

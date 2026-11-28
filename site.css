@@ -565,34 +565,80 @@ html.ar .ntag{letter-spacing:0;font-size:12px}
 .share-float:hover{transform:scale(1.06)}
 .share-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--navy);color:#fff;font:600 13px Montserrat,Cairo,sans-serif;padding:8px 12px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .share-float.show .share-tip{opacity:1}
-/* news: photo-first magazine cards */
-.news2 .news-head{margin-bottom:18px}
-.news2 .news-line{flex:1;height:1px;background:linear-gradient(90deg,#ffffff40,#ffffff00)}
-.news2 .news-row{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
-.news2 .ncard{position:relative;display:block;padding:0;border-radius:24px;overflow:hidden;background:#0f1630;border:1px solid #ffffff22;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:210px;box-shadow:0 18px 40px -22px #000a;transition:transform .35s ease,box-shadow .35s ease}
-.news2 .ncard:hover{transform:translateY(-4px);box-shadow:0 26px 50px -22px #000c}
-.news2 .ncard img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;background:none;transition:transform .8s ease}
-.news2 .ncard:hover img{transform:scale(1.05)}
-.news2 .ncard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b122b00 25%,#0b122bcc 62%,#0b122bf5 100%)}
-.news2 .nbody{position:absolute;inset:auto 0 0 0;z-index:1;padding:20px 22px 20px}
-.news2 .ntag{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.news2 .ncard h3{font-size:19px;margin:0 0 6px}
-.news2 .ncard p{font-size:13.5px;color:#e3e6f3}
-.news2 .nfeat{grid-row:1/3;min-height:460px}
-.news2 .nfeat h3{font-size:clamp(22px,2.2vw,30px)}
-.news2 .nfeat p{font-size:15px;max-width:520px}
-.news2 .nsoon{background:linear-gradient(120deg,#fdecf1,#fbd3dd)}
-.news2 .nsoon::after{display:none}
-.news2 .nsoon img{position:absolute;inset:auto 14px 0 auto;left:auto;width:auto;height:92%;object-fit:contain;padding:0;background:none}
-.news2 .nsoon .nbody{position:relative;padding:22px;max-width:66%}
-.news2 .nsoon h3{color:var(--navy)}
-.news2 .nsoon p{color:#4a4f68}
-.news2 .nsoon .ntag{background:var(--navy)}
-@media (max-width:1000px){.news2 .news-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
-.news2 .ncard,.news2 .nfeat{flex:0 0 min(84%,340px);scroll-snap-align:center;min-height:400px}
-.news2 .nfeat h3,.news2 .ncard h3{font-size:19px}.news2 .nfeat p{font-size:13.5px}
-.news2 .nsoon img{height:43%;inset:auto 0 0 0;margin:auto;left:0;right:0}
-.news2 .nsoon .nbody{max-width:none}}
-html.ar .news2 .news-line{background:linear-gradient(270deg,#ffffff40,#ffffff00)}
-html.ar .news2 .ntag{letter-spacing:0;font-size:12px}
-@media (min-width:1001px){html.ar .news2 .nsoon img{inset:auto auto 0 14px}}
+/* news: spotlight that changes by itself */
+.news3 .news-head{margin-bottom:18px}
+.news3 .news-line{flex:1;height:1px;background:linear-gradient(90deg,#ffffff40,#ffffff00)}
+.nstage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+.nslides{position:relative;height:480px;border-radius:26px;overflow:hidden;background:#0f1630;border:1px solid #ffffff22;box-shadow:0 24px 50px -24px #000c}
+.nslide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;color:#fff}
+.nslide.on{opacity:1;z-index:1}
+.nslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03)}
+@keyframes nkb{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.2) translate(-3%,-4%)}}
+@keyframes nkbm{from{transform:translateY(14px) scale(.97)}to{transform:translateY(0) scale(1.04)}}
+.nslide.on img{animation:nkb 7s ease-out forwards}
+.nslide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b122b00 30%,#0b122bcc 68%,#0b122bf5 100%)}
+.nslide .nbody{position:absolute;inset:auto 0 0 0;z-index:1;padding:30px 34px;max-width:640px}
+@keyframes nup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.nslide.on .nbody>*{animation:nup .7s ease both}.nslide.on .nbody h3{animation-delay:.12s}.nslide.on .nbody p{animation-delay:.24s}
+.news3 .ntag{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.nslide h3{font-size:clamp(22px,2.4vw,32px);margin:0 0 8px;color:#fff}
+.nslide p{margin:0;font-size:15px;line-height:1.55;color:#e3e6f3}
+.nslide.nsoon{background:linear-gradient(120deg,#fdecf1,#fbd3dd)}.nslide.nsoon::after{display:none}
+.nslide.nsoon img{inset:auto 8% 0 auto;width:auto;height:92%;object-fit:contain;transform-origin:50% 100%}
+.nslide.nsoon.on img{animation:nkbm 7s ease-out forwards}
+.nslide.nsoon .nbody{inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:58%}
+.nslide.nsoon h3{color:var(--navy)}.nslide.nsoon p{color:#4a4f68}.nslide.nsoon .ntag{background:var(--navy)}
+.nthumbs{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+.nthumb{position:relative;display:flex;gap:12px;align-items:center;text-align:start;padding:12px;border-radius:20px;border:1px solid #ffffff22;background:#ffffff10;color:#fff;font:inherit;cursor:pointer;overflow:hidden;transition:background .3s,border-color .3s,transform .3s}
+.nthumb:hover{transform:translateX(-3px)}
+.nthumb.on{background:#ffffff22;border-color:#f48fb1}
+.nthumb>img{flex:none;width:74px;height:74px;border-radius:14px;object-fit:cover;background:#fff}
+.nthumb.nsoon>img{object-fit:contain;padding:5px;background:#fdecf1}
+.nthumb .ntag{background:none;padding:0;margin:0 0 4px;color:#f8b6c9;font-size:10.5px}
+.nthumb b{display:block;font-size:14.5px;line-height:1.3;font-weight:700}
+.nbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff1f}
+.nbar i{display:block;height:100%;width:0;background:#f48fb1}
+@keyframes nfill{to{width:100%}}
+.nthumb.on .nbar i{animation:nfill 6s linear forwards}.nthumb.done .nbar i{width:100%}
+@media (max-width:900px){.nstage{display:block;position:relative}.nslides{height:470px}
+.nthumbs{position:absolute;z-index:3;top:12px;left:14px;right:14px;display:flex;gap:6px}
+.nthumb{flex:1;padding:0;height:4px;border:0;border-radius:4px;background:#ffffff55}.nthumb>img,.nthumb>span{display:none}.nthumb.on{background:#ffffff55}
+.nbar{position:static;height:100%;background:none}.nbar i{background:#fff}
+.nslide .nbody{padding:22px}.nslide h3{font-size:22px}.nslide p{font-size:14px}
+.nslide.nsoon img{inset:auto 0 0 0;margin:auto;height:46%}
+.nslide.nsoon .nbody{inset:26px 0 auto 0;max-width:none;display:block}}
+/* TipTop-branded machine slide */
+.nslide.nsoon{background:radial-gradient(60% 90% at 78% 55%,#e8618c55 0%,#e8618c00 70%),linear-gradient(135deg,#141b3a 0%,#1c2546 55%,#2a2f63 100%)}
+.nslide.nsoon .nwm{position:absolute;inset:-12% auto auto -6%;width:62%;aspect-ratio:640/592;background:url(logo-light.png) center/contain no-repeat;opacity:.06;transform:rotate(-10deg)}
+.nslide.nsoon .nring{position:absolute;right:calc(8% - 90px);top:50%;width:400px;height:400px;margin-top:-200px;border-radius:50%;background:radial-gradient(circle,#fdecf1 0 46%,#fbd3dd 46% 47%,#fbd3dd00 47% 58%,#f48fb155 58% 59%,#f48fb100 59%);animation:nspin 14s linear infinite}
+.nslide.nsoon .nring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed #f48fb188}
+@keyframes nspin{to{transform:rotate(360deg)}}
+.nslide.nsoon img{filter:drop-shadow(0 26px 28px #0009);height:88%;inset:auto calc(8% + 50px) 4% auto;z-index:1}
+.nslide.nsoon img.nlogo{position:absolute;inset:22px auto auto 30px;width:74px;height:auto;filter:none;animation:none!important;transform:none;z-index:2}
+.nslide.nsoon .nbody{z-index:2;max-width:52%;padding-top:70px}
+.nslide.nsoon h3{color:#fff}.nslide.nsoon p{color:#d6d9ea}
+.nslide.nsoon .ntag{background:var(--pink)}
+.nrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.ndate{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:13px;font-weight:700}
+.ndate svg{color:#f8b6c9}
+.nbtn{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 10px 22px -10px #e8618c}
+.nthumb.nsoon>img{background:linear-gradient(135deg,#1c2546,#2a2f63);padding:5px}
+@media (max-width:900px){.nslide.nsoon .nring{right:50%;margin-right:-130px;top:auto;bottom:-10px;width:260px;height:260px;margin-top:0}
+.nslide.nsoon img{inset:auto 0 0 0;margin:auto;height:44%}
+.nslide.nsoon img.nlogo{inset:30px auto auto 20px;margin:0;width:54px;height:auto}
+.nslide.nsoon .nbody{inset:74px 0 auto 0;max-width:none;display:block;padding-top:0}
+.nrow{margin-top:12px}.nslide.nsoon .nwm{width:120%;inset:auto auto -10% -30%}}
+@media (max-width:900px){.nslides{height:540px}.nslide.nsoon img{height:36%}.nslide.nsoon .nring{width:220px;height:220px;margin-right:-110px;bottom:-14px}.nslide.nsoon .nbody{inset:92px 0 auto 0}.nslide.nsoon h3{font-size:21px}}
+.nthumb:focus-visible{outline:2px solid #f48fb1;outline-offset:2px}
+html.ar .news3 .news-line{background:linear-gradient(270deg,#ffffff40,#ffffff00)}
+html.ar .news3 .ntag{letter-spacing:0;font-size:12px}
+html.ar .nslide .nbody{inset:auto 0 0 auto}
+html.ar .nthumb:hover{transform:translateX(3px)}
+html.ar .nthumb .ntag{font-size:11.5px}
+@media (min-width:901px){html.ar .nslide.nsoon .nbody{inset:0 0 0 auto}
+html.ar .nslide.nsoon img{inset:auto auto 4% calc(8% + 50px)}
+html.ar .nslide.nsoon .nring{right:auto;left:calc(8% - 90px)}
+html.ar .nslide.nsoon img.nlogo{inset:22px 30px auto auto}
+html.ar .nslide.nsoon .nwm{inset:-12% -6% auto auto}}
+@media (max-width:900px){html.ar .nslide.nsoon .nbody{inset:92px 0 auto 0}html.ar .nslide.nsoon img.nlogo{inset:30px 20px auto auto}}
+@media (prefers-reduced-motion:reduce){.nslide.on img,.nslide.on .nbody>*,.nslide.nsoon .nring{animation:none}}
