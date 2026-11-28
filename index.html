@@ -97,6 +97,12 @@
   <script>(function(){var v=document.getElementById('brandsVideo');if(!v)return;var w=v.parentNode;
 if(window.matchMedia('(max-width:700px)').matches){w.classList.add('is-m');v.poster='img/tiptop-montage-m.jpg?v=2';}
 v.muted=true;v.defaultMuted=true;
+var M='img/tiptop-montage-m.mp4?v=2',D='img/tiptop-montage.mp4?v=7',mq=window.matchMedia('(max-width:700px)');
+function want(){return mq.matches?M:D}
+function fix(){var u=want();if((v.currentSrc||'').indexOf(u.split('?')[0])<0||!v.currentSrc){v.querySelectorAll('source').forEach(function(s){s.remove()});v.src=u;w.classList.toggle('is-m',mq.matches);v.poster=mq.matches?'img/tiptop-montage-m.jpg?v=2':'img/tiptop-montage.jpg?v=6';v.load();go();}}
+v.querySelectorAll('source').forEach(function(s){s.remove()});v.src=want();
+v.addEventListener('loadedmetadata',function(){var tall=v.videoHeight>v.videoWidth;if(tall!==mq.matches)fix();});
+if(mq.addEventListener)mq.addEventListener('change',fix);else if(mq.addListener)mq.addListener(fix);
 function go(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
 ['loadedmetadata','loadeddata','canplay'].forEach(function(e){v.addEventListener(e,go);});
 ['touchstart','pointerdown','click','scroll','keydown'].forEach(function(e){window.addEventListener(e,go,{passive:true});});
