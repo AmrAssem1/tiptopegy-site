@@ -15,3 +15,21 @@
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){open(false);if(lb)lb.classList.remove("open")}});
 })();
 document.addEventListener("click",function(e){var c=e.target.closest("[data-m]");if(c)try{sessionStorage.setItem("tt-m",c.getAttribute("data-m"))}catch(x){}});
+
+/* share button: opens the phone's share sheet, or copies the website link */
+(function(){
+  var b=document.createElement("button");b.type="button";b.className="share-float";b.setAttribute("aria-label","Share website");
+  b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.2M8.6 13.3l6.8 4.2"/></svg><span class="share-tip" role="status" aria-live="polite"></span>';
+  document.body.appendChild(b);
+  var tip=b.querySelector(".share-tip"),t;
+  function ar(){return document.documentElement.lang==="ar"}
+  function link(){return "https://tiptopegy.com/"+(ar()?"?lang=ar":"")}
+  function say(en,a){tip.textContent=ar()?a:en;b.classList.add("show");clearTimeout(t);t=setTimeout(function(){b.classList.remove("show")},2200)}
+  function copy(u){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(u);
+    return new Promise(function(ok,no){var i=document.createElement("input");i.value=u;i.setAttribute("readonly","");i.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(i);i.select();i.setSelectionRange(0,999);var d=false;try{d=document.execCommand("copy")}catch(e){}i.remove();d?ok():no()})}
+  b.addEventListener("click",function(){var u=link();
+    var touch=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+    if(navigator.share&&touch){navigator.share({title:"TipTop",text:ar()?"تيب توب · حلول السوفت آيس كريم":"TipTop · Soft ice cream solutions",url:u}).catch(function(){});return}
+    copy(u).then(function(){say("Link copied","تم نسخ الرابط")},function(){say(u,u)})});
+})();

@@ -119,7 +119,8 @@
     "Premium soft ice cream solutions: machines, powders, training and support.":"حلول متكاملة للسوفت آيس كريم: ماكينات، خامات، تدريب ودعم.",
     "Explore":"روابط سريعة","Contact":"تواصل معنا","Factory":"المصنع","Get directions":"الموقع على الخريطة","Follow":"تابعنا",
     "© 2026 TipTop · Soft ice cream solutions":"جميع الحقوق محفوظة لـ تيب توب © 2026",
-    "Chat with TipTop on WhatsApp":"تحدث مع تيب توب على واتساب"
+    "Chat with TipTop on WhatsApp":"تحدث مع تيب توب على واتساب",
+    "Share website":"شارك الموقع"
   };
   var root=document.documentElement,lang=null;
   try{lang=localStorage.getItem("tt-lang")}catch(e){}
