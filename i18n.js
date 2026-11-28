@@ -19,9 +19,9 @@
     /* hero */
     "Soft ice cream solutions for your business":"سوفت آيس كريم يليق بمشروعك",
     "Machines, premium powders, training and maintenance: everything you need to serve great soft serve.":"ماكينات، خامات فاخرة، تدريب وصيانة… نوفّر لك كل ما تحتاجه لتقدّم لعملائك أفضل سوفت آيس كريم.",
-    "More than 2 million soft serves delivered":"أكثر من 2 مليون حصة سوفت آيس كريم",
-    "swirls of happiness":"سعادة في كل لفّة",
-    "soft serves delivered across Egypt":"حصة سوفت آيس كريم قدّمناها في مصر",
+    "More than 2 million soft serves delivered":"أكثر من 2 مليون قطعة سوفت آيس كريم",
+    "swirls of happiness":"سعادة في كل قطعة",
+    "soft serves delivered across Egypt":"قطعة سوفت آيس كريم قدّمناها في مصر",
     /* why */
     "Why TipTop":"لماذا تيب توب؟","More than just ice cream":"شراكة تتجاوز الآيس كريم",
     "Free machine provision":"ماكينة بدون مقابل",
