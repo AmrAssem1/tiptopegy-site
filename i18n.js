@@ -1,0 +1,149 @@
+/* Arabic version: a language button in the header, the visitor's choice is remembered.
+   Text is translated in place from the dictionary below; anything not listed stays as it is. */
+(function(){
+  var AR={
+    /* titles */
+    "TipTop · Soft ice cream solutions":"تيب توب · حلول السوفت آيس كريم",
+    "What we offer · TipTop":"خدماتنا · تيب توب",
+    "Flavors & how to mix · TipTop":"النكهات وطريقة التحضير · تيب توب",
+    /* top bar */
+    "Get a soft serve machine at no charge with our consignment deal":"ماكينة سوفت آيس كريم بدون مقابل بنظام الأمانة",
+    "Buy a machine and get 100% maintenance and spare parts coverage":"امتلك ماكينتك، والصيانة وقطع الغيار علينا 100%",
+    "1 pack + 2 liters of water = 30 scoops of soft serve":"كيس واحد + 2 لتر ماء = 30 حصة سوفت آيس كريم",
+    "Training and monthly maintenance by the TipTop team":"تدريب وصيانة شهرية على يد فريق تيب توب",
+    "Previous message":"الرسالة السابقة","Next message":"الرسالة التالية",
+    /* header and menu */
+    "Open menu":"افتح القائمة","Close menu":"أغلق القائمة","Menu":"القائمة","TipTop home":"الصفحة الرئيسية",
+    "Machines":"الماكينات","Flavors":"النكهات","Partner with us":"كن شريكنا",
+    "Home":"الرئيسية","What we offer":"خدماتنا","Deals":"أنظمة التعاقد","How to mix":"طريقة التحضير","Brands we serve":"علامات تثق في تيب توب",
+    /* hero */
+    "Soft ice cream solutions for your business":"سوفت آيس كريم يليق بمشروعك",
+    "Machines, premium powders, training and maintenance: everything you need to serve great soft serve.":"ماكينات، خامات فاخرة، تدريب وصيانة… نوفّر لك كل ما تحتاجه لتقدّم لعملائك أفضل سوفت آيس كريم.",
+    "More than 2 million soft serves delivered":"أكثر من 2 مليون حصة سوفت آيس كريم",
+    "swirls of happiness":"سعادة في كل لفّة",
+    "soft serves delivered across Egypt":"حصة سوفت آيس كريم قدّمناها في مصر",
+    /* why */
+    "Why TipTop":"لماذا تيب توب؟","More than just ice cream":"شراكة تتجاوز الآيس كريم",
+    "Free machine provision":"ماكينة بدون مقابل",
+    "Start your soft ice cream journey with our top-tier machines at no cost.":"ابدأ مشروعك بأحدث الماكينات دون أن تدفع ثمنها.",
+    "Comprehensive training":"تدريب متكامل",
+    "Master machine operation and soft serve skills with our expert guidance.":"ندرّب فريقك على تشغيل الماكينة وتقديم السوفت آيس كريم باحتراف.",
+    "Hassle-free maintenance":"صيانة بلا قلق",
+    "We handle regular upkeep, so you can focus on delighting customers.":"الصيانة الدورية مسؤوليتنا، لتتفرغ أنت لعملائك.",
+    "Premium ingredient supplies":"خامات فاخرة",
+    "Top-quality powders with a flexible withdrawal plan.":"بودرة بأعلى جودة، تطلبها حسب احتياجك.",
+    "Diverse add-ons":"إضافات تُثري قائمتك",
+    "Cones, biscuits, sauces and cups to expand your menu.":"بسكويت وكونات وصوصات وأكواب تمنح عملاءك خيارات أكثر.",
+    /* machines */
+    "Pick the right machine":"اختر الماكينة التي تناسب مكانك","All machines":"كل الماكينات",
+    "Floor Machine":"ماكينة أرضية","Over Counter Machine":"ماكينة كاونتر","One Hand Machine":"ماكينة ذراع واحد",
+    "Floor":"أرضية","Over Counter":"كاونتر","One Hand":"ذراع واحد",
+    "See details":"التفاصيل","Full details":"كل التفاصيل",
+    "Previous machine":"الماكينة السابقة","Next machine":"الماكينة التالية",
+    "Everything your place needs to start selling soft serve, from the machine to the cone.":"من الماكينة إلى البسكويت… كل ما يلزمك لتبدأ بيع السوفت آيس كريم.",
+    "Dimensions":"الأبعاد","Specifications":"المواصفات","Features & mechanism":"المميزات وآلية العمل","Close":"إغلاق",
+    "Capacity":"الإنتاجية","Mixture hoppers":"أحواض الخليط","Rated power":"القدرة","Voltage":"الجهد الكهربائي","Refrigerant":"غاز التبريد",
+    "Cooling":"التبريد","Control panel":"لوحة التحكم","Housing":"جسم الماكينة","Certification":"الشهادات","Weight":"الوزن",
+    "25–28 L/hour":"25–28 لتر/ساعة","12–16 L/hour":"12–16 لتر/ساعة","3 flavors (2 + 1 mixed)":"3 نكهات (2 + 1 ميكس)","1 flavor":"نكهة واحدة",
+    "2 × 6 L":"2 × 6 لتر","2150 W":"2150 واط","1200 W":"1200 واط","220 V / 50 Hz or 220 V / 60 Hz":"220 فولت / 50 هرتز أو 220 فولت / 60 هرتز",
+    "220 V or 110 V":"220 فولت أو 110 فولت","Air cooling":"تبريد بالهواء","LED screen":"شاشة LED","Stainless steel":"ستانلس ستيل",
+    "110 kg":"110 كجم","100 kg":"100 كجم","50 kg":"50 كجم",
+    "555 × 760 × 1350 mm":"555 × 760 × 1350 مم","555 × 760 × 780 mm":"555 × 760 × 780 مم","650 × 230 × 720 mm":"650 × 230 × 720 مم",
+    /* deals */
+    "Two ways to start":"ابدأ بالطريقة التي تناسبك","Choose your deal":"اختر نظام التعاقد","Full deal details":"تفاصيل النظامين",
+    "Take a machine on consignment at no charge, or buy your own machine.":"استلم ماكينة بنظام الأمانة دون مقابل، أو امتلك ماكينتك الخاصة.",
+    "Free Machine":"ماكينة بدون مقابل","On-consignment machine":"ماكينة بنظام الأمانة",
+    "We install the machine, clean it and maintain it every month. You order a monthly minimum of TipTop powder.":"نركّب الماكينة ونتولى تنظيفها وصيانتها شهريًا، وعليك فقط حد أدنى من طلبات بودرة تيب توب كل شهر.",
+    "All-inclusive program":"برنامج الصيانة الشاملة","Buy the machine":"امتلك ماكينتك",
+    "Own your machine with 100% of routine maintenance and spare parts covered by TipTop.":"اشترِ الماكينة، وتتحمل تيب توب 100% من الصيانة الدورية وقطع الغيار.",
+    "The machine is installed at your place":"نركّب الماكينة في مكانك",
+    "at no charge":"دون مقابل",
+    "after signing the participation agreement.":"فور توقيع عقد الشراكة.",
+    "After contracting, the machine is handled and cleaned by our team.":"بعد التعاقد، يتولى فريقنا متابعة الماكينة وتنظيفها.",
+    "TipTop is committed to":"تلتزم تيب توب بإجراء",
+    "monthly maintenance":"صيانة شهرية",
+    ", replacement of spare parts, and replacement of the machine during a short breakdown.":"، وتغيير قطع الغيار، وتوفير ماكينة بديلة عند أي عطل مؤقت.",
+    "The customer is committed to a monthly withdrawal of TipTop powder:":"يلتزم العميل بحد أدنى شهري من بودرة تيب توب:",
+    "Machine":"الماكينة","May to end of November":"مايو – نهاية نوفمبر","December to end of April":"ديسمبر – نهاية أبريل",
+    "Floor and Over Counter":"أرضية وكاونتر",
+    "50 kg a month":"50 كجم شهريًا","20 kg a month":"20 كجم شهريًا","25 kg a month":"25 كجم شهريًا","15 kg a month":"15 كجم شهريًا",
+    "The contract is signed and stamped by the owner of the place.":"يوقّع مالك المكان العقد ويختمه.",
+    "All-inclusive maintenance & spare parts":"صيانة شاملة وقطع غيار",
+    "Eligibility:":"شرط التغطية:",
+    "coverage is activated with the annual purchase and supply of at least":"تبدأ التغطية عند توريد ما لا يقل سنويًا عن",
+    "250 kg of TipTop raw materials per machine":"250 كجم من خامات تيب توب لكل ماكينة",
+    "Inclusions:":"ما تشمله:",
+    "TipTop covers":"تتحمل تيب توب",
+    "100% of the costs":"100% من تكاليف",
+    "of routine maintenance and the spare parts needed for the standard operation of the machine.":"الصيانة الدورية وقطع الغيار اللازمة للتشغيل المعتاد.",
+    "Exclusions:":"ما لا تشمله:",
+    "costs arising from machine misuse, operator neglect or accidental damage are not covered under this agreement.":"الأعطال الناتجة عن سوء الاستخدام أو الإهمال أو الحوادث.",
+    "Ready to start?":"مستعد للبدء؟",
+    "Tell us about your place and we will recommend the right machine and deal.":"حدّثنا عن مكانك، ونرشّح لك الماكينة ونظام التعاقد الأنسب.",
+    /* flavors */
+    "Our flavors":"نكهاتنا","Soft serve powders":"بودرة السوفت آيس كريم",
+    "1 pack + 2 liters of water, mixed for 10 minutes, makes 30 scoops of 100 g.":"كيس واحد + 2 لتر ماء، وبعد 10 دقائق من الخلط تحصل على 30 حصة (100 جم للحصة).",
+    "Tap a bag to see it full size with all its details.":"اضغط على أي كيس لتراه بالحجم الكامل.",
+    "Tap to zoom":"اضغط للتكبير","Zoomed image":"صورة مكبّرة",
+    "Vanilla":"فانيليا","Chocolate":"شوكولاتة","Milk":"حليب",
+    "Net weight 960 g · The classic creamy vanilla soft serve.":"الوزن الصافي 960 جم · طعم الفانيليا الكريمي الأصيل.",
+    "Net weight 900 g · Rich chocolate soft serve.":"الوزن الصافي 900 جم · شوكولاتة غنية المذاق.",
+    "Net weight 960 g · A milk base: add your own ingredients to make your own flavor.":"الوزن الصافي 960 جم · قاعدة حليب تبتكر بها نكهتك الخاصة.",
+    "Net weight 960 g":"الوزن الصافي 960 جم","Net weight 900 g":"الوزن الصافي 900 جم",
+    "The classic creamy vanilla soft serve.":"طعم الفانيليا الكريمي الأصيل.",
+    "Rich chocolate soft serve.":"شوكولاتة غنية المذاق.",
+    "A milk base: add your own ingredients to make your own flavor.":"قاعدة حليب تبتكر بها نكهتك الخاصة.",
+    "100% French ingredients":"مكونات فرنسية 100%",
+    "Every ingredient in our powders is imported from France, even the milk. Just add water: no milk needed.":"جميع مكوناتنا مستوردة من فرنسا، حتى الحليب. فقط أضف الماء، دون حاجة إلى أي حليب.",
+    "Ready in 10 minutes":"جاهز في 10 دقائق",
+    "1 pack":"كيس واحد","of any flavor":"من أي نكهة","+ 2 liters":"+ 2 لتر","of water":"ماء",
+    "Mix 10 min":"اخلط 10 دقائق","until smooth":"حتى يتجانس","= 30 scoops":"= 30 حصة","of 100 g soft serve":"100 جم للحصة",
+    /* brands */
+    "Trusted by":"شركاء النجاح","brands serve TipTop across Egypt":"علامة تجارية تقدّم تيب توب في أنحاء مصر",
+    "See them on Instagram":"تابعهم على إنستجرام","Play video":"شغّل الفيديو",
+    /* contact and footer */
+    "Ready to serve soft ice cream?":"مستعد لتقديم السوفت آيس كريم في مكانك؟",
+    "Call or message us and our team will help you choose the machine and the deal that fit your place.":"اتصل بنا أو راسلنا، وفريقنا يساعدك في اختيار الماكينة ونظام التعاقد الأنسب لمكانك.",
+    "Call":"اتصال","WhatsApp":"واتساب","Instagram":"إنستجرام","Email":"البريد الإلكتروني",
+    "Our factory":"مصنعنا","Get directions on Google Maps":"افتح الموقع على خرائط جوجل",
+    "Premium soft ice cream solutions: machines, powders, training and support.":"حلول متكاملة للسوفت آيس كريم: ماكينات، خامات، تدريب ودعم.",
+    "Explore":"روابط سريعة","Contact":"تواصل معنا","Factory":"المصنع","Get directions":"الموقع على الخريطة","Follow":"تابعنا",
+    "© 2026 TipTop · Soft ice cream solutions":"© 2026 تيب توب · حلول السوفت آيس كريم",
+    "Chat with TipTop on WhatsApp":"تحدث مع تيب توب على واتساب"
+  };
+  var root=document.documentElement,lang=null;
+  try{lang=localStorage.getItem("tt-lang")}catch(e){}
+  var q=/[?&]lang=(ar|en)\b/.exec(location.search);
+  if(q){lang=q[1];try{localStorage.setItem("tt-lang",lang)}catch(e){}}
+  if(q&&history.replaceState){try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])lang=(ar|en)&?/,"$1").replace(/[?&]$/,"")+location.hash)}catch(e){}}
+  var ar=lang==="ar";
+
+  /* language button beside the menu button, and at the top of the menu */
+  function setLang(l){try{localStorage.setItem("tt-lang",l)}catch(e){}location.reload()}
+  function mk(cls){var b=document.createElement("button");b.type="button";b.className=cls;b.setAttribute("data-noi18n","");
+    b.lang=ar?"en":"ar";b.textContent=ar?"English":"العربية";b.setAttribute("aria-label",ar?"Switch to English":"التحويل إلى العربية");
+    b.addEventListener("click",function(e){e.stopPropagation();setLang(ar?"en":"ar")});return b}
+  var mb=document.getElementById("menuOpen");
+  if(mb){var box=document.createElement("div");box.className="top-left";mb.parentNode.insertBefore(box,mb);box.appendChild(mb);box.appendChild(mk("lang-btn"))}
+  var pn=document.querySelector("#drawer .panel");
+  if(pn){var cl=pn.querySelector(".close");var lb=mk("lang-btn lang-drawer");if(cl&&cl.nextSibling)pn.insertBefore(lb,cl.nextSibling);else pn.appendChild(lb)}
+
+  if(!ar)return;
+  root.lang="ar";root.dir="rtl";root.classList.add("ar");
+  var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap";document.head.appendChild(f);
+  function norm(s){return s.replace(/\s+/g," ").trim()}
+  function skip(n){for(var p=n.nodeType===1?n:n.parentNode;p&&p!==document;p=p.parentNode){var t=p.nodeName;if(t==="SCRIPT"||t==="STYLE"||(p.hasAttribute&&p.hasAttribute("data-noi18n")))return true}return false}
+  function tx(n){var v=n.nodeValue,k=norm(v);if(!k)return;var a=AR[k];if(a===undefined)return;
+    n.nodeValue=(/^\s/.test(v)?" ":"")+a+(/\s$/.test(v)?" ":"")}
+  var ATTR=["aria-label","alt","title","placeholder"];
+  function el(e){for(var i=0;i<ATTR.length;i++){var v=e.getAttribute&&e.getAttribute(ATTR[i]);if(v){var a=AR[norm(v)];if(a!==undefined)e.setAttribute(ATTR[i],a)}}}
+  function walk(node){if(node.nodeType===3){if(!skip(node))tx(node);return}
+    if(node.nodeType!==1||skip(node))return;el(node);
+    var w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,null),n;
+    while((n=w.nextNode())){if(n.nodeType===3){if(!skip(n))tx(n)}else if(!skip(n))el(n)}}
+  if(AR[norm(document.title)])document.title=AR[norm(document.title)];
+  walk(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){
+    if(m.type==="characterData"){if(!skip(m.target))tx(m.target)}
+    else [].forEach.call(m.addedNodes,walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();

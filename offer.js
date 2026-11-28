@@ -7,7 +7,7 @@
   ],i=0,busy=false,card=document.getElementById("card"),dots=document.getElementById("dots");
   M.forEach(function(m){var p=new Image();p.src=m.img});
   function paint(){var m=M[i],im=document.getElementById("mimg");im.src=m.img;im.alt=m.alt;im.width=m.w;im.height=m.h;
-    document.getElementById("mname").textContent=m.name;
+    document.getElementById("mname").textContent=m.name;card.setAttribute("data-key",m.key);
     [].forEach.call(dots.children,function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false")})}
   function go(to,dir){if(busy||to===i)return;busy=true;card.className="card3d out-"+(dir>0?"l":"r");
     setTimeout(function(){i=(to+M.length)%M.length;paint();card.className="card3d in-"+(dir>0?"r":"l");void card.offsetWidth;card.className="card3d";setTimeout(function(){busy=false},330)},320)}
@@ -46,7 +46,7 @@
     else if(tab==="spec")h='<table class="mdet-table"><tbody>'+m.specs.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table>';
     else h='<div class="mdet-feat">'+m.feat.map(function(f){return '<img src="img/feat/'+f+'.webp?v=3" alt="'+esc(m.name)+': '+f.replace(/-/g," ")+'" loading="lazy">'}).join("")+'</div>';
     b.innerHTML=h;}
-  function open(){var name=document.getElementById("mname").textContent;cur=Object.keys(D).filter(function(k){return D[k].name===name})[0]||"floor";tab="dim";
+  function open(){cur=document.getElementById("card").getAttribute("data-key")||"floor";tab="dim";
     box.querySelector("#mdetTitle").textContent=D[cur].name;draw();box.classList.add("open");box.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";box.querySelector(".mdet-x").focus()}
   function close(){box.classList.remove("open");box.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";box.querySelector(".mdet-body").innerHTML="";btn.focus()}
   btn.addEventListener("click",open);

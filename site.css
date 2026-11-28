@@ -498,3 +498,32 @@ section:has(.drip-anchor){padding-top:clamp(60px,7vw,110px)!important}
 .pcard{text-align:center}
 .pcard h3{text-align:center}
 .pcard .more{display:inline-block;margin-left:auto;margin-right:auto}
+/* language button + Arabic (right-to-left) version */
+.top-left{justify-self:start;display:flex;align-items:center;gap:8px;min-width:0}
+.lang-btn{font:700 13px Montserrat,Cairo,sans-serif;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--navy);white-space:nowrap;line-height:1.2}
+.lang-btn:hover{border-color:var(--navy)}
+.lang-btn[lang="ar"]{font-family:Cairo,Tahoma,sans-serif;font-size:14px}
+.lang-drawer{display:inline-block;margin:6px 0 12px;align-self:flex-start}
+html.ar *{font-family:Cairo,Montserrat,Tahoma,sans-serif;letter-spacing:0!important}
+html.ar .script,html.ar .script *{font-family:Pacifico,Cairo,cursive}
+html.ar .serves-kicker,html.ar .hero-in .script{font-weight:700}
+html.ar .serves-num,html.ar a[href^="tel:"],html.ar .ct-tx b,html.ar .brands-count b{direction:ltr;unicode-bidi:isolate}
+html.ar .ct-tx b{display:block;text-align:right}
+html.ar .eyebrow{font-size:14px}
+html.ar h1,html.ar h2,html.ar h3{line-height:1.35}
+@media (max-width:700px){.lang-btn{padding:7px 10px;font-size:12px}.menu-btn b{display:none}}
+html.ar .script{unicode-bidi:plaintext}
+html.ar footer a[href*="wa.me"]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* Arabic: decorations move to the opposite side so they never sit on the text */
+html.ar .announce button{transform:scaleX(-1)}
+html.ar .deal-tornado{right:auto;left:2%}
+html.ar .band>.b-swirl{left:auto;right:-30px;transform:none}
+html.ar .q-crown{right:auto;left:-2%}
+html.ar .quality::before{right:auto;left:4%}
+html.ar .mdet-x{right:auto;left:14px}
+html.ar .mdet-panel h3{margin:0 0 14px 40px}
+html.ar .mdet-table th,html.ar .mdet-table td{text-align:right}
+html.ar .mdet-mech li{padding-left:0;padding-right:30px}
+html.ar .mdet-mech li::before{left:auto;right:0}
+@media (min-width:701px){html.ar .drip-side{right:auto;left:4%}}
+@media (max-width:700px){html.ar .deal-head{padding-right:0;padding-left:30%}html.ar .deal-tornado{left:-2%;right:auto}html.ar .q-crown{left:auto;right:-6%}}
