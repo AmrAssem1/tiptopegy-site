@@ -44,7 +44,7 @@
     box.querySelectorAll("[data-t]").forEach(function(x){x.setAttribute("aria-selected",x.dataset.t===tab?"true":"false")});
     if(tab==="dim")h='<figure class="mdet-dim"><img src="'+m.dim+'" alt="'+esc(m.name)+' dimensions"><figcaption>'+m.dimTxt+'</figcaption></figure>';
     else if(tab==="spec")h='<table class="mdet-table"><tbody>'+m.specs.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table>';
-    else h='<div class="mdet-feat">'+m.feat.map(function(f){return '<img src="img/feat/'+f+'.webp?v=2" alt="'+esc(m.name)+': '+f.replace(/-/g," ")+'" loading="lazy">'}).join("")+'</div>';
+    else h='<div class="mdet-feat">'+m.feat.map(function(f){return '<img src="img/feat/'+f+'.webp?v=3" alt="'+esc(m.name)+': '+f.replace(/-/g," ")+'" loading="lazy">'}).join("")+'</div>';
     b.innerHTML=h;}
   function open(){var name=document.getElementById("mname").textContent;cur=Object.keys(D).filter(function(k){return D[k].name===name})[0]||"floor";tab="dim";
     box.querySelector("#mdetTitle").textContent=D[cur].name;draw();box.classList.add("open");box.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";box.querySelector(".mdet-x").focus()}
