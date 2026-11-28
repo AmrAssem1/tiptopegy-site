@@ -33,3 +33,21 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
     if(navigator.share&&touch){navigator.share({title:"TipTop",text:ar()?"تيب توب · حلول السوفت آيس كريم":"TipTop · Soft ice cream solutions",url:u}).catch(function(){});return}
     copy(u).then(function(){say("Link copied","تم نسخ الرابط")},function(){say(u,u)})});
 })();
+
+/* visitor statistics: count taps on the contact, share, language and details buttons */
+(function(){
+  function ev(n,p){try{if(window.gtag)gtag("event",n,p||{})}catch(e){}}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";
+    if(h.indexOf("tel:")===0)ev("contact_call",{number:h.slice(4)});
+    else if(h.indexOf("wa.me")>-1)ev("contact_whatsapp");
+    else if(h.indexOf("mailto:")===0)ev("contact_email");
+    else if(h.indexOf("instagram.com")>-1)ev("open_instagram");
+    else if(h.indexOf("maps.app.goo.gl")>-1||h.indexOf("google.com/maps")>-1)ev("open_factory_map");
+    else if(h.indexOf("#contact")>-1)ev("partner_with_us");
+    else if(a.classList.contains("share-float"))ev("share_website");
+    else if(a.classList.contains("lang-btn"))ev("switch_language",{to:a.lang});
+    else if(a.id==="mdetails")ev("machine_full_details",{machine:(document.getElementById("card")||{getAttribute:function(){}}).getAttribute("data-key")});
+  },true);
+  try{ev("site_language",{language:document.documentElement.lang||"en"})}catch(e){}
+})();
