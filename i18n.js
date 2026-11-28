@@ -98,6 +98,16 @@
     "Ready in 10 minutes":"جاهز في 10 دقائق",
     "1 pack":"كيس واحد","of any flavor":"من أي نكهة","+ 2 liters":"+ 2 لتر","of water":"ماء",
     "Mix 10 min":"اخلط 10 دقائق","until smooth":"حتى يتجانس","= 30 scoops":"= 30 حصة","of 100 g soft serve":"100 جم للحصة",
+    /* news */
+    "TipTop news":"أخبار تيب توب","Latest news":"آخر الأخبار",
+    "Partnership":"شراكة","Coming soon":"قريبًا","New opening":"افتتاح جديد",
+    "Willy's × Nutella: a first for the region":"ويليز × نوتيلا: الأولى من نوعها في المنطقة",
+    "Willy's has teamed up with Ferrero in Nutella's first official collaboration with a local brand in the Middle East and North Africa. The result: Nutella and Kinder Bueno soft serve, made with TipTop's recipe and materials.":"أعلنت ويليز شراكتها مع فيريرو، في أول تعاون رسمي لنوتيلا مع علامة محلية في الشرق الأوسط وشمال أفريقيا. والنتيجة: سوفت آيس كريم نوتيلا وكيندر بوينو، بتركيبة وخامات تيب توب.",
+    "New One Hand machines arrive at the end of February":"دفعة جديدة من ماكينات الذراع الواحد نهاية فبراير",
+    "Our most compact machine is on its way. Reserve yours now, before the new stock lands.":"أصغر ماكيناتنا حجمًا في الطريق إليك. احجز ماكينتك الآن قبل وصول الدفعة الجديدة.",
+    "Drip by Tortina is now open in District 5":"دريب باي تورتينا تفتتح فرعها في ديستريكت 5",
+    "After its first shop in O1, Drip has opened its second in District 5, and you can enjoy TipTop soft serve there.":"بعد فرعها الأول في O1، افتتحت دريب فرعها الثاني في ديستريكت 5، وهناك تستمتع بسوفت آيس كريم تيب توب.",
+    "Willy's and Nutella soft serve":"سوفت آيس كريم ويليز ونوتيلا","Drip by Tortina shop in District 5":"فرع دريب باي تورتينا في ديستريكت 5",
     /* brands */
     "Trusted by":"شركاء النجاح","brands serve TipTop across Egypt":"علامة تجارية تقدّم تيب توب في أنحاء مصر",
     "See them on Instagram":"تابعهم على إنستجرام","Play video":"شغّل الفيديو",
