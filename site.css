@@ -832,3 +832,30 @@ html.ar .cshow .stage .ring{background:linear-gradient(-118deg,transparent 28%,v
 .cshow .pm b,.cshow .pick small{direction:ltr;unicode-bidi:isolate}
 html.ar .cshow .pm b,html.ar .cshow .pick small{text-align:right}
 .cshow .pick small{font-size:10px}
+
+/* v53: contact picker = links; emails on one line; email pick wider */
+.cshow .pick{text-decoration:none;color:inherit;position:relative}
+.cshow .pick .go{margin-inline-start:auto;flex:none;font-size:11px;font-weight:700;color:var(--pink);white-space:nowrap;opacity:.9}
+.cshow .pick.on .go{opacity:1}
+.cshow .pick:hover{border-color:var(--pink);transform:translateY(-2px)}
+.cshow .pick.c-mail{flex-basis:calc(58% - 8px)}.cshow .pick.c-pin{flex-basis:calc(42% - 8px)}
+.cshow .pick small{overflow-wrap:normal;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+.cshow .pm b{overflow-wrap:normal;word-break:keep-all;white-space:nowrap;font-size:clamp(18px,1.8vw,26px)}
+.cshow .pm.c-mail b{font-size:clamp(16px,1.45vw,21px)}
+@media (max-width:900px){.cshow .pick.c-mail,.cshow .pick.c-pin{flex-basis:calc(100% - 8px)}.cshow .pm b{font-size:19px}.cshow .pm.c-mail b{font-size:16px}}
+.cshow .pick{padding-top:12px}
+.cshow .pick .go{position:absolute;top:4px;right:8px;margin:0;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase}
+html.ar .cshow .pick .go{right:auto;left:8px}
+.cshow .pick small{white-space:nowrap}
+
+/* v54: request a call back -> WhatsApp */
+.cbform{margin-top:18px;background:#f6f6f8;border-radius:20px;padding:16px 16px 14px}
+.cb-t{margin:0 0 10px;font-size:13.5px;font-weight:700}
+.cb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.cbform input,.cbform select{width:100%;min-width:0;box-sizing:border-box;border:1.5px solid #e6e8f0;border-radius:12px;padding:10px 12px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+.cbform input:focus,.cbform select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #fde7ee}
+.cbform input.err{border-color:#e03131}
+.cb-send{background:#25d366;border-color:#25d366;color:#fff;padding:11px 18px;font-size:14px;margin-top:2px}
+.cb-send:hover{filter:brightness(1.06)}
+.cb-note{margin:8px 0 0;font-size:11.5px;color:#8a8a92}
+@media (max-width:560px){.cb-row{grid-template-columns:1fr}}

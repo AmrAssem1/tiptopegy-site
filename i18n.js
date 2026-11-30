@@ -2,6 +2,21 @@
    Text is translated in place from the dictionary below; anything not listed stays as it is. */
 (function(){
   var AR={
+    "Request a call back":"اطلب مكالمة",
+    "Your name":"اسمك",
+    "Phone / WhatsApp":"الهاتف / واتساب",
+    "Café":"كافيه",
+    "Restaurant":"مطعم",
+    "Dessert shop":"محل حلويات",
+    "Kiosk":"كشك",
+    "Supermarket":"سوبر ماركت",
+    "Other":"أخرى",
+    "Over counter machine":"ماكينة كاونتر",
+    "One hand machine":"ماكينة يد واحدة",
+    "Not sure yet":"لم أحدد بعد",
+    "Send on WhatsApp ›":"أرسل عبر واتساب ›",
+    "Opens WhatsApp with your details filled in. We answer within the day.":"يفتح واتساب برسالة جاهزة ببياناتك، ونرد عليك في نفس اليوم.",
+    "Open ›":"افتح ›",
     "Channel 1 of 5":"القناة 1 من 5",
     "Channel 2 of 5":"القناة 2 من 5",
     "Channel 3 of 5":"القناة 3 من 5",

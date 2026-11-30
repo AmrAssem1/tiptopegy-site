@@ -73,7 +73,7 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
       [].forEach.call(dots,function(d,k){d.classList.toggle("on",k===i)});
       if(user)idle=Date.now()+20000;
     }
-    [].forEach.call(picks,function(p,k){p.setAttribute("role","tab");p.addEventListener("click",function(){go(k,true)})});
+    [].forEach.call(picks,function(p,k){p.setAttribute("role","tab");p.addEventListener("click",function(){go(k,true)});if(sh.classList.contains("cshow"))p.addEventListener("mouseenter",function(){go(k,true)})});
     /* gentle 3D tilt that follows the pointer on the stage */
     stage.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=stage.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       stage.style.setProperty("--ry",(-12+x*18).toFixed(1)+"deg");stage.style.setProperty("--rx",(4-y*10).toFixed(1)+"deg")});
@@ -88,4 +88,14 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
     if("IntersectionObserver" in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(sh)}else seen=true;
     timer=setInterval(function(){if(!seen||document.hidden||Date.now()<idle||sh.matches(":hover"))return;go(cur+1,false)},6000);
   });
+})();
+
+/* ===== Request a call back: opens WhatsApp with the details filled in (no server) ===== */
+(function(){
+  var forms=document.querySelectorAll(".cbform");if(!forms.length)return;
+  [].forEach.call(forms,function(f){f.addEventListener("submit",function(e){e.preventDefault();
+    var ar=document.documentElement.classList.contains("ar"),name=f.name.value.trim(),phone=f.phone.value.trim(),place=f.place.options[f.place.selectedIndex].text,mach=f.machine.options[f.machine.selectedIndex].text;
+    f.name.classList.toggle("err",!name);f.phone.classList.toggle("err",!phone);if(!name||!phone){(name?f.phone:f.name).focus();return}
+    var msg=ar?"مرحبًا تيب توب، أنا "+name+" من "+place+". مهتم بـ"+mach+". من فضلكم اتصلوا بي على "+phone+".":"Hi TipTop, I'm "+name+" from a "+place.toLowerCase()+". I'm interested in the "+mach.toLowerCase()+". Please call me back on "+phone+".";
+    window.open("https://wa.me/201016323631?text="+encodeURIComponent(msg),"_blank","noopener");});});
 })();
