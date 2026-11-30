@@ -903,3 +903,9 @@ html.ar .nslide .ndchip{margin:0 10px 10px 0}
 
 /* v59 */
 .cbform .cb-send{width:100%;margin-top:2px}
+/* v60: picker items show icon + name only */
+.cshow .pick small{display:none}
+.cshow .pick.c-mail,.cshow .pick.c-pin{flex-basis:calc(33.333% - 8px)}
+.cshow .pick{padding:14px 12px 12px;align-items:center}
+.cshow .pick b{font-size:13.5px}
+@media (max-width:900px){.cshow .pick,.cshow .pick.c-mail,.cshow .pick.c-pin{flex-basis:calc(50% - 8px)}}
