@@ -95,10 +95,14 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
 /* ===== Request a call back: opens WhatsApp with the details filled in (no server) ===== */
 (function(){
   var forms=document.querySelectorAll(".cbform");if(!forms.length)return;
+  function sel(s){return s.options[s.selectedIndex].text}
   [].forEach.call(forms,function(f){f.addEventListener("submit",function(e){e.preventDefault();
-    var ar=document.documentElement.classList.contains("ar"),name=f.name.value.trim(),phone=f.phone.value.trim(),place=f.place.options[f.place.selectedIndex].text,mach=f.machine.options[f.machine.selectedIndex].text;
-    f.name.classList.toggle("err",!name);f.phone.classList.toggle("err",!phone);if(!name||!phone){(name?f.phone:f.name).focus();return}
-    var msg=ar?"مرحبًا تيب توب، أنا "+name+" من "+place+". مهتم بـ"+mach+". من فضلكم اتصلوا بي على "+phone+".":"Hi TipTop, I'm "+name+" from a "+place.toLowerCase()+". I'm interested in the "+mach.toLowerCase()+". Please call me back on "+phone+".";
+    var ar=document.documentElement.classList.contains("ar"),name=f.name.value.trim(),biz=f.business.value.trim(),kind=sel(f.kind),place=sel(f.place),area=sel(f.area),mach=sel(f.machine);
+    f.name.classList.toggle("err",!name);f.business.classList.toggle("err",!biz);
+    if(!name||!biz){(name?f.business:f.name).focus();return}
+    var di=f.deal.selectedIndex,dEn=di?"and I would like to buy the machine":"on the free machine (consignment) deal",dAr=di?"وأرغب في شراء الماكينة":"بنظام الماكينة المجانية (أمانة)";
+    var msg=ar?"مرحبًا تيب توب، أنا "+name+" من "+biz+" ("+kind+" – "+place+") في "+area+". مهتم بـ "+mach+" "+dAr+".":
+             "Hi TipTop, I'm "+name+" from "+biz+" ("+kind.toLowerCase()+", "+place.toLowerCase()+") in "+area+". I'm interested in the "+mach.toLowerCase()+" "+dEn+".";
     window.open("https://wa.me/201016323631?text="+encodeURIComponent(msg),"_blank","noopener");});});
 })();
 
