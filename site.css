@@ -909,3 +909,6 @@ html.ar .nslide .ndchip{margin:0 10px 10px 0}
 .cshow .pick{padding:14px 12px 12px;align-items:center}
 .cshow .pick b{font-size:13.5px}
 @media (max-width:900px){.cshow .pick,.cshow .pick.c-mail,.cshow .pick.c-pin{flex-basis:calc(50% - 8px)}}
+
+/* v61: Arabic product names on two lines on phones */
+@media (max-width:900px){html.ar .show .bigword{width:34%;line-height:1.15}html.ar .show .bigword .bw{display:block;word-spacing:100vw}}
