@@ -779,3 +779,25 @@ html.ar .hdeal:hover .hmach{transform:rotate(0) translateY(-8px)}
   html.ar .deal .dmach{left:12px}
 }
 @media (prefers-reduced-motion:reduce){.hdeal,.hdeal .hmach,.deal .dmach{transition:none}}
+
+/* v49: mirror the colour blobs in Arabic so the product name always sits on colour */
+@keyframes blobturnar{from{transform:rotate(8deg) scaleX(-1) scale(1)}to{transform:rotate(3deg) scaleX(-1) scale(1.05)}}
+html.ar .show .blob2{animation-name:blobturnar}
+html.ar .show .blob{-webkit-mask:radial-gradient(55% 55% at 56% 46%,#000 0%,#000 46%,transparent 74%);mask:radial-gradient(55% 55% at 56% 46%,#000 0%,#000 46%,transparent 74%)}
+.show .bigword{text-shadow:0 2px 6px rgba(0,0,0,.25),0 10px 34px rgba(0,0,0,.35)}
+
+/* ===== v50: duotone photo backdrop behind the product (option 4) ===== */
+.show .stage{background:#1c2546}
+.show .stage .blob{inset:0;background:#1c2546 url("stage-photo.webp?v=1") center/cover no-repeat;-webkit-mask:none;mask:none;opacity:1;transition:none}
+.show .stage .blob2{left:0;top:0;width:100%;height:100%;border-radius:0;background:var(--c1);opacity:.84;transform:none;animation:none;transition:background-color .9s ease}
+.show .stage .ring{inset:0;width:auto;height:auto;right:auto;top:auto;left:auto;aspect-ratio:auto;border:0;border-radius:0;background:linear-gradient(118deg,transparent 28%,var(--c2) 62%,#e8618c 100%);opacity:.6;mix-blend-mode:screen;animation:none;transition:opacity .4s ease}
+.show.sw .stage .ring{opacity:0}
+.show .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 70% at 72% 58%,rgba(255,255,255,.18),transparent 70%)}
+html.ar .show .stage .blob{transform:scaleX(-1)}
+html.ar .show .stage .blob2{left:0;right:auto;transform:none;animation:none}
+html.ar .show .stage .ring{left:auto;background:linear-gradient(-118deg,transparent 28%,var(--c2) 62%,#e8618c 100%)}
+html.ar .show .stage::after{background:radial-gradient(70% 70% at 28% 58%,rgba(255,255,255,.18),transparent 70%)}
+/* v50: flavours use the cone-cover mosaic backdrop, tinted per flavour */
+.show[data-show="flavors"] .stage .blob{background:#1c2546 url("stage-mosaic.webp?v=1") center/cover no-repeat}
+.show[data-show="flavors"] .stage .blob2{opacity:.72}
+.show[data-show="flavors"] .stage .ring{opacity:.5}
