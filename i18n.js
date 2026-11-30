@@ -120,6 +120,23 @@
     "Explore":"روابط سريعة","Contact":"تواصل معنا","Factory":"المصنع","Get directions":"الموقع على الخريطة","Follow":"تابعنا",
     "© 2026 TipTop · Soft ice cream solutions":"جميع الحقوق محفوظة لـ تيب توب © 2026",
     "Chat with TipTop on WhatsApp":"تحدث مع تيب توب على واتساب",
+
+    /* product showcase */
+    "Machine 1 of 3":"الماكينة 1 من 3","Machine 2 of 3":"الماكينة 2 من 3","Machine 3 of 3":"الماكينة 3 من 3",
+    "Flavor 1 of 3":"النكهة 1 من 3","Flavor 2 of 3":"النكهة 2 من 3","Flavor 3 of 3":"النكهة 3 من 3",
+    "Floor machine":"ماكينة أرضية","Over counter":"ماكينة كاونتر","One hand":"يد واحدة",
+    "Floor Machine":"الماكينة الأرضية","Over Counter Machine":"ماكينة الكاونتر","One Hand Machine":"ماكينة اليد الواحدة",
+    "Floor":"أرضية","Over counter":"كاونتر","3 flavors":"3 نكهات","1 flavor":"نكهة واحدة",
+    "Our highest-capacity machine for busy shops and food courts. Three flavors, built to run all day.":"أعلى ماكيناتنا سعةً للمحلات المزدحمة والفود كورت. ثلاث نكهات، مصممة للعمل طوال اليوم.",
+    "The same three-flavor power on your counter. Ideal for restaurants, dessert shops and cafés.":"نفس قوة الثلاث نكهات على الكاونتر. مثالية للمطاعم ومحلات الحلويات والكافيهات.",
+    "Our most compact machine for cafés, kiosks and small counters. One flavor, quick to clean.":"أصغر ماكيناتنا للكافيهات والأكشاك والكاونترات الصغيرة. نكهة واحدة وسهلة التنظيف.",
+    "flavors":"نكهات","flavor":"نكهة","power":"القدرة","weight":"الوزن","mm":"مم","per hour":"في الساعة","Compact":"مدمجة","counter top":"على الكاونتر",
+    "See details":"التفاصيل","Reserve yours":"احجز ماكينتك","All machines":"كل الماكينات","All flavors":"كل النكهات","How to mix":"طريقة التحضير",
+    "Vanilla":"فانيليا","Chocolate":"شوكولاتة","Milk":"حليب","classic":"الكلاسيكية","rich":"غنية","your base":"قاعدتك الخاصة",
+    "The classic creamy vanilla soft serve. Net weight 960 g.":"الفانيليا الكريمية الكلاسيكية. الوزن الصافي 960 جم.",
+    "Rich chocolate soft serve. Net weight 900 g.":"سوفت آيس كريم شوكولاتة غني. الوزن الصافي 900 جم.",
+    "A milk base: add your own ingredients to make your own flavor. Net weight 960 g.":"قاعدة حليب: أضف مكوناتك لتصنع نكهتك الخاصة. الوزن الصافي 960 جم.",
+    "1 pack":"كيس واحد","= 30 scoops":"= 30 حصة","Water only":"ماء فقط","no milk needed":"بدون حليب","10 min":"10 دقائق","mixing":"خلط","France":"فرنسا","origin":"المنشأ",
     "Share website":"شارك الموقع"
   };
   var root=document.documentElement,lang=null;
