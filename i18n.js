@@ -2,6 +2,18 @@
    Text is translated in place from the dictionary below; anything not listed stays as it is. */
 (function(){
   var AR={
+    "29 September 2026":"29 سبتمبر 2026",
+    "25 November 2026":"25 نوفمبر 2026",
+    "29 Sep 2026":"29 سبتمبر 2026",
+    "25 Nov 2026":"25 نوفمبر 2026",
+    "Read the story ›":"اقرأ الخبر ›",
+    "News":"الأخبار",
+    "The result is Nutella and Kinder Bueno soft serve, made with TipTop's recipe and materials: the same French-ingredient powders we supply to our partners across Egypt.":"والنتيجة: سوفت آيس كريم نوتيلا وكيندر بوينو بوصفة تيب توب وخاماتها، نفس البودرة بالمكونات الفرنسية التي نورّدها لشركائنا في كل مصر.",
+    "Ask us how your place can serve it too.":"اسألنا كيف يقدّمه مكانك أيضًا.",
+    "Both Drip shops serve soft serve made with TipTop powders on TipTop machines.":"فرعا دريب يقدمان سوفت آيس كريم ببودرة تيب توب وعلى ماكينات تيب توب.",
+    "Congratulations to the Drip team on the new opening.":"مبروك لفريق دريب على الافتتاح الجديد.",
+    "Our most compact machine is on its way: one flavor, 1200 W, 50 kg, 650 × 230 × 720 mm, made for cafés, kiosks and small counters.":"أصغر ماكيناتنا في الطريق: نكهة واحدة، 1200 واط، 50 كجم، 650 × 230 × 720 مم، مصممة للكافيهات والأكشاك والكاونترات الصغيرة.",
+    "Reserve yours now, before the new stock lands.":"احجز ماكينتك الآن قبل وصول الشحنة الجديدة.",
     "Request a call back":"اطلب مكالمة",
     "Your name":"اسمك",
     "Phone / WhatsApp":"الهاتف / واتساب",
