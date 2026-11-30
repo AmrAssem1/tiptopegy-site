@@ -912,3 +912,9 @@ html.ar .nslide .ndchip{margin:0 10px 10px 0}
 
 /* v61: Arabic product names on two lines on phones */
 @media (max-width:900px){html.ar .show .bigword{width:34%;line-height:1.15}html.ar .show .bigword .bw{display:block;word-spacing:100vw}}
+
+/* call-back form: every choice fully readable (update 63) */
+.cb-row.cb-one{grid-template-columns:1fr}
+@media (min-width:901px) and (max-width:1279px){.cb-row.cb-sel{grid-template-columns:1fr}.cbform input,.cbform select{font-size:13px}}
+@media (max-width:560px){.cb-row.cb-sel{grid-template-columns:1fr}.cb-row{gap:5px;margin-bottom:5px}.cbform input,.cbform select{padding:8px 10px}}
+@media (max-width:350px){.cb-row{grid-template-columns:1fr}}

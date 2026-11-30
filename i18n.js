@@ -1,7 +1,7 @@
 /* Arabic version: a language button in the header, the visitor's choice is remembered.
    Text is translated in place from the dictionary below; anything not listed stays as it is. */
 (function(){
-  var AR={
+  var AR={"Buy machine":"شراء الماكينة","Business name":"اسم المحل",
     "Free machine (consignment)":"ماكينة مجانية (أمانة)",
     "Shop / business name":"اسم المحل / النشاط",
     "Specialty coffee":"قهوة مختصة",
