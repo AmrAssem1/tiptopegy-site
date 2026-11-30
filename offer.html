@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://tiptopegy.com/img/og-share.jpg?v=1">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=33">
+<link rel="stylesheet" href="site.css?v=35">
 </head>
 <body>
 <div class="announce" aria-live="polite"><div class="wrap">
@@ -51,19 +51,18 @@
 <main>
 
 <section id="machines" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap">
-  <div class="showcase">
-    <div class="flip">
-      <div class="stage">
-        <button class="arrow" id="prev" type="button" aria-label="Previous machine">‹</button>
-        <div class="card3d" id="card">
-          <div class="mimg"><img id="mimg" src="img/machine-floor.webp?v=11" alt="TipTop floor soft serve machine"></div>
-          <div class="mname" id="mname">Floor Machine</div>
-          <button class="btn dark small mdet-btn" id="mdetails" type="button">Full details</button>
-        </div>
-        <button class="arrow" id="next" type="button" aria-label="Next machine">›</button>
-      </div>
-      <div class="tabs" id="dots"></div>
-    </div>
+  <div class="showcase stack">
+    <div class="show" data-show="machines" data-c0="#1c2546|#2f3d72|#ffffff|Floor machine|Machine 1 of 3" data-c1="#2f6fb0|#5a9be0|#ffffff|Over counter|Machine 2 of 3" data-c2="#e8618c|#f3a0bb|#ffffff|One hand|Machine 3 of 3">
+  <div class="stage" style="--c1:#1c2546;--c2:#2f3d72;--ink:#ffffff">
+    <div class="blob" aria-hidden="true"></div><div class="blob2" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
+    <div class="prod"><img class="pm on" src="img/machine-floor.webp?v=11" alt="TipTop floor machine" loading="eager"><img class="pm" src="img/machine-counter.webp?v=11" alt="TipTop over counter machine" loading="lazy"><img class="pm" src="img/machine-onehand.webp?v=10" alt="TipTop one hand machine" loading="lazy"></div>
+    <div class="bigword"><small>Machine 1 of 3</small><span class="bw">Floor machine</span></div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i></div>
+  </div>
+  <div class="panel"><span class="eyebrow">Pick the right machine</span><div class="pane on" data-i="0"><h3>Floor Machine</h3><p>Our highest-capacity machine for busy shops and food courts. Three flavors, built to run all day.</p><div class="specs"><div class="spec"><b>3</b><span>flavors</span></div><div class="spec"><b>2150 W</b><span>power</span></div><div class="spec"><b>110 kg</b><span>weight</span></div><div class="spec"><b>555 × 760 × 1350</b><span>mm</span></div></div><div class="cta"><button type="button" class="btn pink mdet-open" data-key="floor">Full details</button></div></div><div class="pane" data-i="1"><h3>Over Counter Machine</h3><p>The same three-flavor power on your counter. Ideal for restaurants, dessert shops and cafés.</p><div class="specs"><div class="spec"><b>3</b><span>flavors</span></div><div class="spec"><b>2150 W</b><span>power</span></div><div class="spec"><b>100 kg</b><span>weight</span></div><div class="spec"><b>555 × 760 × 780</b><span>mm</span></div></div><div class="cta"><button type="button" class="btn pink mdet-open" data-key="counter">Full details</button></div></div><div class="pane" data-i="2"><h3>One Hand Machine</h3><p>Our most compact machine for cafés, kiosks and small counters. One flavor, quick to clean.</p><div class="specs"><div class="spec"><b>1</b><span>flavor</span></div><div class="spec"><b>12–16 L</b><span>per hour</span></div><div class="spec"><b>50 kg</b><span>weight</span></div><div class="spec"><b>650 × 230 × 720</b><span>mm</span></div></div><div class="cta"><button type="button" class="btn pink mdet-open" data-key="onehand">Full details</button></div></div>
+    <div class="picker" role="tablist"><button type="button" class="pick on" data-i="0"><img src="img/machine-floor.webp?v=11" alt="" loading="lazy"><span><b>Floor</b><small>3 flavors</small></span></button><button type="button" class="pick" data-i="1"><img src="img/machine-counter.webp?v=11" alt="" loading="lazy"><span><b>Over counter</b><small>3 flavors</small></span></button><button type="button" class="pick" data-i="2"><img src="img/machine-onehand.webp?v=10" alt="" loading="lazy"><span><b>One hand</b><small>1 flavor</small></span></button></div>
+  </div>
+</div>
     <div>
       <span class="eyebrow">What we offer</span>
       <h2>More than just ice cream</h2>
@@ -131,9 +130,9 @@
   </div>
   <div class="copy"><span>© 2026 TipTop · Soft ice cream solutions</span><span class="script">We Cool, You Rule!</span></div>
 </div></footer>
-<script src="site.js?v=12"></script>
-<script src="i18n.js?v=7"></script>
+<script src="site.js?v=13"></script>
+<script src="i18n.js?v=9"></script>
 <a class="wa-float" href="https://wa.me/201016323631" target="_blank" rel="noopener" aria-label="Chat with TipTop on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
-<script src="offer.js?v=15"></script>
+<script src="offer.js?v=16"></script>
 </body>
 </html>
