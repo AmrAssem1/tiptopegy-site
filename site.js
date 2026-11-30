@@ -82,6 +82,7 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
     var sx=null;stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
     stage.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1),true)},{passive:true});
     stage.addEventListener("click",function(){go(cur+1,true)});
+    [].forEach.call(stage.querySelectorAll("a"),function(a){a.addEventListener("click",function(e){e.stopPropagation()})});
     /* auto-rotate while visible, pausing after the visitor interacts */
     var seen=false;
     if("IntersectionObserver" in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(sh)}else seen=true;

@@ -31,4 +31,8 @@
   [].forEach.call(btns,function(b){b.addEventListener("click",open)});
   box.addEventListener("click",function(e){if(e.target.closest("[data-x]")){close();return}var t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;draw()}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))close()},true);
+  function deep(){var m=/#machine-(floor|counter|onehand)\b/.exec(location.hash);if(!m)return;var k=m[1],idx={floor:0,counter:1,onehand:2}[k];
+    var sh=document.querySelector('.show[data-show="machines"]');if(sh){var p=sh.querySelectorAll(".pick")[idx];if(p&&!p.classList.contains("on"))p.click();sh.scrollIntoView({block:"start"});}
+    var b=document.querySelector('.mdet-open[data-key="'+k+'"]');setTimeout(function(){open({currentTarget:b||btns[0]})},350);}
+  deep();window.addEventListener("hashchange",deep);
 })();

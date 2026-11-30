@@ -2,6 +2,21 @@
    Text is translated in place from the dictionary below; anything not listed stays as it is. */
 (function(){
   var AR={
+    "Channel 1 of 5":"القناة 1 من 5",
+    "Channel 2 of 5":"القناة 2 من 5",
+    "Channel 3 of 5":"القناة 3 من 5",
+    "Channel 4 of 5":"القناة 4 من 5",
+    "Channel 5 of 5":"القناة 5 من 5",
+    "Talk to our team about machines, deals and delivery. Second line: 015 0311 9028.":"تحدث مع فريقنا عن الماكينات وأنظمة التعاقد والتوصيل. خط ثانٍ: 015 0311 9028.",
+    "Message us any time, in Arabic or English. We reply within the day.":"راسلنا في أي وقت بالعربية أو الإنجليزية، ونرد عليك في نفس اليوم.",
+    "For quotations, contracts and partnerships. Also: t.barmada@tiptopegy.com.":"لعروض الأسعار والعقود والشراكات. أيضًا: t.barmada@tiptopegy.com",
+    "News, openings and our partners. The website link is in our profile.":"الأخبار والافتتاحات وشركاؤنا. رابط الموقع في البروفايل.",
+    "Visit us and see the machines and flavors before you decide.":"زُرنا وشاهد الماكينات والنكهات قبل أن تقرر.",
+    "Call now":"اتصل الآن",
+    "Open WhatsApp":"افتح واتساب",
+    "Write to us":"راسلنا",
+    "Follow us":"تابعنا",
+    "Open Google Maps":"افتح خرائط جوجل",
     "Included with every deal":"مضمون في كل نظام تعاقد",
     "Take a machine at no charge and pay only for the powder you use.":"استلم ماكينة بدون مقابل وادفع فقط ثمن البودرة التي تستخدمها.",
     "Own your machine; routine maintenance and spare parts are on us.":"امتلك ماكينتك، والصيانة الدورية وقطع الغيار علينا.",
