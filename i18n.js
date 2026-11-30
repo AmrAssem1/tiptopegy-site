@@ -2,6 +2,20 @@
    Text is translated in place from the dictionary below; anything not listed stays as it is. */
 (function(){
   var AR={
+    "Included with every deal":"مضمون في كل نظام تعاقد",
+    "Take a machine at no charge and pay only for the powder you use.":"استلم ماكينة بدون مقابل وادفع فقط ثمن البودرة التي تستخدمها.",
+    "Own your machine; routine maintenance and spare parts are on us.":"امتلك ماكينتك، والصيانة الدورية وقطع الغيار علينا.",
+    "Free machine":"ماكينة مجانية",
+    "and maintenance":"وصيانة مجانية",
+    "On-consignment deal":"نظام الأمانة",
+    "Installed at your place at no charge":"تُركّب في مكانك بدون مقابل",
+    "Monthly maintenance and spare parts":"صيانة شهرية وقطع غيار",
+    "Machine replaced during a breakdown":"استبدال الماكينة عند أي عطل",
+    "all inclusive":"بصيانة شاملة",
+    "Free maintenance and spare parts":"صيانة وقطع غيار مجانية",
+    "100% of routine maintenance covered":"100% من الصيانة الدورية علينا",
+    "Spare parts for standard operation":"قطع الغيار اللازمة للتشغيل",
+    "Activated with 250 kg of materials a year":"يُفعّل بشراء 250 كجم خامات سنويًا",
     /* titles */
     "TipTop · Soft ice cream solutions":"تيب توب · حلول السوفت آيس كريم",
     "What we offer · TipTop":"خدماتنا · تيب توب",
@@ -137,7 +151,7 @@
     "The classic creamy vanilla soft serve. Net weight 960 g.":"الفانيليا الكريمية الكلاسيكية. الوزن الصافي 960 جم.",
     "Rich chocolate soft serve. Net weight 900 g.":"سوفت آيس كريم شوكولاتة غني. الوزن الصافي 900 جم.",
     "A milk base: add your own ingredients to make your own flavor. Net weight 960 g.":"قاعدة حليب: أضف مكوناتك لتصنع نكهتك الخاصة. الوزن الصافي 960 جم.",
-    "1 pack":"كيس واحد","= 30 scoops":"= 30 حصة","Water only":"ماء فقط","no milk needed":"بدون حليب","10 min":"10 دقائق","mixing":"خلط","France":"فرنسا","origin":"المنشأ",
+    "1 pack":"كيس واحد","= 30 scoops":"= 30 حصة","Water only":"ماء فقط","no milk needed":"بدون حليب","10 min":"10 دقائق","mixing":"خلط","Made in Egypt":"صناعة مصرية",
     "Share website":"شارك الموقع"
   };
   var root=document.documentElement,lang=null;
