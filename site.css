@@ -944,6 +944,7 @@ a.lang-btn{display:inline-block;text-decoration:none}
 .legal a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .legal a[href^="tel:"]{white-space:nowrap}
 @media (max-width:700px){
+  .hero-in h1{font-size:30px} /* a little smaller headline on phones (was 34px) */
   .h2{font-size:28px}
   .drawer .panel a.lang-btn{padding:7px 10px;font-size:12px}
   .drawer .panel a.lang-btn[lang="ar"]{font-size:14px}
