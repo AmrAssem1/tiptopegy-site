@@ -25,7 +25,7 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
   document.body.appendChild(b);
   var tip=b.querySelector(".share-tip"),t;
   function ar(){return document.documentElement.lang==="ar"}
-  function link(){return "https://tiptopegy.com/"+(ar()?"?lang=ar":"")}
+  function link(){return "https://tiptopegy.com/"+(ar()?"ar/":"")}
   function say(en,a){tip.textContent=ar()?a:en;b.classList.add("show");clearTimeout(t);t=setTimeout(function(){b.classList.remove("show")},2200)}
   function copy(u){
     if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(u);
@@ -129,21 +129,22 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
 /* ===== News: "Read the story" drawer ===== */
 (function(){
   var btns=document.querySelectorAll(".nread");if(!btns.length)return;
+  var R=((document.currentScript||{}).src||"").replace(/[^\/]*$/,""); /* the site folder, also from the Arabic pages */
   var S={
-    willys:{tag:"Partnership",date:"29 September 2026",title:"Willy's \u00d7 Nutella: a first for the region",hero:"img/news-willys-2.webp",heroFit:"",
+    willys:{tag:"Partnership",date:"29 September 2026",title:"Willy's \u00d7 Nutella: a first for the region",hero:R+"img/news-willys-2.webp",heroFit:"",
       body:["Willy's has teamed up with Ferrero in Nutella's first official collaboration with a local brand in the Middle East and North Africa.",
             "The result is Nutella and Kinder Bueno soft serve, made with TipTop's recipe and materials: the same French-ingredient powders we supply to our partners across Egypt.",
             "Ask us how your place can serve it too."],
-      gal:["img/news-willys.webp?v=2","img/news-willys-2.webp"],cta:["Partner with us","#contact"]},
-    drip:{tag:"New opening",date:"25 November 2026",title:"Drip by Tortina is now open in District 5",hero:"img/news-drip.webp?v=2",heroFit:"",
+      gal:[R+"img/news-willys.webp?v=2",R+"img/news-willys-2.webp"],cta:["Partner with us","#contact"]},
+    drip:{tag:"New opening",date:"25 November 2026",title:"Drip by Tortina is now open in District 5",hero:R+"img/news-drip.webp?v=2",heroFit:"",
       body:["After its first shop in O1, Drip has opened its second in District 5, and you can enjoy TipTop soft serve there.",
             "Both Drip shops serve soft serve made with TipTop powders on TipTop machines.",
             "Congratulations to the Drip team on the new opening."],
-      gal:["img/news-drip.webp?v=2"],cta:["Partner with us","#contact"]},
-    onehand:{tag:"Coming soon",date:"End of February",title:"New One Hand machines arrive at the end of February",hero:"img/machine-onehand.webp?v=10",heroFit:"contain",
+      gal:[R+"img/news-drip.webp?v=2"],cta:["Partner with us","#contact"]},
+    onehand:{tag:"Coming soon",date:"End of February",title:"New One Hand machines arrive at the end of February",hero:R+"img/machine-onehand.webp?v=10",heroFit:"contain",
       body:["Our most compact machine is on its way: one flavor, 1200 W, 50 kg, 650 \u00d7 230 \u00d7 720 mm, made for caf\u00e9s, kiosks and small counters.",
             "Reserve yours now, before the new stock lands."],
-      gal:["img/machine-onehand.webp?v=10","img/feat/onehand-features.webp?v=3"],cta:["Reserve yours","#contact"]}
+      gal:[R+"img/machine-onehand.webp?v=10",R+"img/feat/onehand-features.webp?v=3"],cta:["Reserve yours","#contact"]}
   };
   var box=document.createElement("div");box.className="mdet nstory";box.setAttribute("aria-hidden","true");
   box.innerHTML='<div class="mdet-shade" data-x></div><div class="mdet-panel" role="dialog" aria-modal="true" aria-labelledby="nsTitle"><button class="mdet-x" type="button" data-x aria-label="Close">\u00d7</button><h3 id="nsTitle"></h3><div class="nsbody"></div></div>';

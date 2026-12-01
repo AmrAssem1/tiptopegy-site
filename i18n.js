@@ -1,5 +1,7 @@
-/* Arabic version: a language button in the header, the visitor's choice is remembered.
-   Text is translated in place from the dictionary below; anything not listed stays as it is. */
+/* Arabic version: the Arabic pages live in ar/ with their text already in Arabic (built by _tools/build_pages.py).
+   The language button links each page to the same page in the other language and remembers the choice.
+   On Arabic pages, text that scripts add later (news bar, machine details, messages) is translated from the
+   dictionary below, which the page builder also uses; anything not listed stays as it is. */
 (function(){
   var AR={"Buy machine":"شراء الماكينة","Business name":"اسم المحل",
     "Free machine (consignment)":"ماكينة مجانية (أمانة)",
@@ -217,18 +219,14 @@
     "1 pack":"كيس واحد","= 30 scoops":"= 30 حصة","Water only":"ماء فقط","no milk needed":"بدون حليب","10 min":"10 دقائق","mixing":"خلط","Made in Egypt":"صناعة مصرية",
     "Share website":"شارك الموقع"
   };
-  var root=document.documentElement,lang=null;
-  try{lang=localStorage.getItem("tt-lang")}catch(e){}
-  var q=/[?&]lang=(ar|en)\b/.exec(location.search);
-  if(q){lang=q[1];try{localStorage.setItem("tt-lang",lang)}catch(e){}}
-  if(q&&history.replaceState){try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])lang=(ar|en)&?/,"$1").replace(/[?&]$/,"")+location.hash)}catch(e){}}
-  var ar=lang==="ar";
+  var root=document.documentElement,ar=root.lang==="ar";
 
-  /* language button beside the menu button, and at the top of the menu */
-  function setLang(l){try{localStorage.setItem("tt-lang",l)}catch(e){}location.reload()}
-  function mk(cls){var b=document.createElement("button");b.type="button";b.className=cls;b.setAttribute("data-noi18n","");
+  /* language button beside the menu button, and at the top of the menu: a link to the same page in the other language */
+  function other(){var p=location.pathname,f=p.slice(p.lastIndexOf("/")+1);if(f==="index.html")f="";return (ar?"/":"/ar/")+f}
+  function mk(cls){var b=document.createElement("a");b.className=cls;b.href=other();b.setAttribute("data-noi18n","");b.hreflang=ar?"en":"ar";
     b.lang=ar?"en":"ar";b.textContent=ar?"English":"العربية";b.setAttribute("aria-label",ar?"Switch to English":"التحويل إلى العربية");
-    b.addEventListener("click",function(e){e.stopPropagation();setLang(ar?"en":"ar")});return b}
+    b.addEventListener("click",function(e){e.stopPropagation();try{localStorage.setItem("tt-lang",ar?"en":"ar")}catch(x){}
+      if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();location.href=b.href+location.hash});return b}
   var mb=document.getElementById("menuOpen");
   if(mb){var box=document.createElement("div");box.className="top-left";mb.parentNode.insertBefore(box,mb);box.appendChild(mb);box.appendChild(mk("lang-btn"))}
   var pn=document.querySelector("#drawer .panel");
@@ -236,7 +234,7 @@
 
   if(!ar)return;
   root.lang="ar";root.dir="rtl";root.classList.add("ar");
-  var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap";document.head.appendChild(f);
+  if(!document.querySelector('link[href*="family=Cairo"]')){var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap";document.head.appendChild(f)}
   function norm(s){return s.replace(/\s+/g," ").trim()}
   function skip(n){for(var p=n.nodeType===1?n:n.parentNode;p&&p!==document;p=p.parentNode){var t=p.nodeName;if(t==="SCRIPT"||t==="STYLE"||(p.hasAttribute&&p.hasAttribute("data-noi18n")))return true}return false}
   function tx(n){var v=n.nodeValue,k=norm(v);if(!k)return;var a=AR[k];if(a===undefined)return;
