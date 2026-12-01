@@ -49,9 +49,26 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
     else if(h.indexOf("#contact")>-1)ev("partner_with_us");
     else if(a.classList.contains("share-float"))ev("share_website");
     else if(a.classList.contains("lang-btn"))ev("switch_language",{to:a.lang});
+    else if(a.classList.contains("mdet-open"))ev("machine_full_details",{machine:a.getAttribute("data-key")||""});
     else if(a.id==="mdetails")ev("machine_full_details",{machine:(document.getElementById("card")||{getAttribute:function(){}}).getAttribute("data-key")});
   },true);
   try{ev("site_language",{language:document.documentElement.lang||"en"})}catch(e){}
+})();
+
+/* visitor statistics: the partners video (it plays only when the visitor presses play) */
+(function(){
+  var v=document.getElementById("brandsVideo");if(!v)return;var w=v.parentNode,tap=w&&w.querySelector(".vtap");
+  function ev(n,p){try{if(window.gtag)gtag("event",n,p||{})}catch(e){}}
+  var on=false,half=false,done=false,sent=false,sec=0,last=null;
+  if(tap)tap.addEventListener("click",function(){if(!on){on=true;ev("video_play")}});
+  v.addEventListener("timeupdate",function(){if(!on)return;var t=v.currentTime,d=v.duration;
+    if(last!=null&&t>last&&t-last<2)sec+=t-last;
+    if(d&&isFinite(d)){if(!half&&sec>=d/2){half=true;ev("video_half")}if(!done&&(sec>=d*0.95||(last!=null&&last>d*0.9&&t<d*0.1&&sec>=d*0.5))){done=true;ev("video_complete")}}
+    last=t});
+  v.addEventListener("seeking",function(){last=null});
+  function bye(){if(!on||sent||sec<1)return;sent=true;ev("video_watched",{value:Math.round(sec)})}
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")bye()});
+  window.addEventListener("pagehide",bye);
 })();
 
 /* ===== Product showcase: floating product with colour blob; switch by picker, dots, swipe or every 6 s ===== */
@@ -101,6 +118,9 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
     f.name.classList.toggle("err",!name);f.business.classList.toggle("err",!biz);
     if(!name||!biz){(name?f.business:f.name).focus();return}
     var di=f.deal.selectedIndex,dEn=di?"and I would like to buy the machine":"on the free machine (consignment) deal",dAr=di?"وأرغب في شراء الماكينة":"بنظام الماكينة المجانية (أمانة)";
+    try{if(window.gtag)gtag("event","callback_request",{machine:["floor","counter","onehand","not_sure"][f.machine.selectedIndex]||"",deal:di?"buy":"free",
+      business_type:["specialty_coffee","fast_food","restaurant","dessert_shop","cafe","gaming","other"][f.kind.selectedIndex]||"",place:["shop","kiosk"][f.place.selectedIndex]||"",
+      area:["cairo","giza","alexandria","hurghada","sharm_el_sheikh","mansoura","ismailia","port_said","tanta","zagazig","assiut","luxor","aswan","other"][f.area.selectedIndex]||""})}catch(e2){}
     var msg=ar?"مرحبًا تيب توب، أنا "+name+" من "+biz+" ("+kind+" – "+place+") في "+area+". مهتم بـ "+mach+" "+dAr+".":
              "Hi TipTop, I'm "+name+" from "+biz+" ("+kind.toLowerCase()+", "+place.toLowerCase()+") in "+area+". I'm interested in the "+mach.toLowerCase()+" "+dEn+".";
     window.open("https://wa.me/201016323631?text="+encodeURIComponent(msg),"_blank","noopener");});});
