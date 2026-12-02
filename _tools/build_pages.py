@@ -58,6 +58,16 @@ META = {
 
 # Text that exists only in the pages (scripts never add it), so it is not in i18n.js.
 EXTRA = {
+    # company profile download (floating button and home section)
+    "Company profile": "الملف التعريفي",
+    "Company profile 2026": "الملف التعريفي 2026",
+    "Our story in 13 pages": "قصة تيب توب في 13 صفحة",
+    "Machines, premium powders, deals and the brands we serve. Download it and share it with your team.":
+        "تعرّف على ماكيناتنا وبودرة الآيس كريم الفاخرة وعروض الشراكة والعلامات التي تقدّم تيب توب، ثم حمّل الملف وشاركه مع فريقك.",
+    "Download the PDF": "حمّل الملف",
+    "PDF, about 5 MB": "ملف PDF باللغة الإنجليزية، حوالي 5 ميجابايت",
+    "Download the TipTop company profile (PDF)": "حمّل الملف التعريفي لتيب توب (PDF)",
+    "TipTop company profile cover": "غلاف الملف التعريفي لتيب توب",
     "Free soft ice cream machines & premium ingredients": "ماكينات سوفت آيس كريم مجانية وخامات فاخرة",
     "Soft ice cream solutions for your business: machines, premium powders with 100% French ingredients, training and maintenance across Egypt.":
         "سوفت آيس كريم يليق بمشروعك: ماكينات، وبودرة فاخرة بمكونات فرنسية 100%، وتدريب وصيانة في كل مصر.",

@@ -949,3 +949,17 @@ a.lang-btn{display:inline-block;text-decoration:none}
   .drawer .panel a.lang-btn{padding:7px 10px;font-size:12px}
   .drawer .panel a.lang-btn[lang="ar"]{font-size:14px}
 }
+
+/* ===== v69: company profile download — floating button (bottom left, opposite WhatsApp) and home section ===== */
+.dl-float{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));height:48px;display:flex;align-items:center;gap:8px;padding:0 18px 0 15px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:60;transition:transform .2s}
+.dl-float:hover{transform:scale(1.04)}
+.dl-float:focus-visible,.dl-sec .btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+@media (min-width:900px){.dl-float{left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:56px;font-size:16px;padding:0 22px 0 18px}}
+.dl-sec .dl-card{background:var(--navy);color:#fff;border-radius:24px;padding:22px;display:grid;gap:18px}
+@media (min-width:900px){.dl-sec .dl-card{grid-template-columns:1.15fr 1fr;align-items:center;gap:44px;padding:36px}}
+.dl-sec img{width:100%;height:auto;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);display:block}
+.dl-sec h2{color:#fff;margin:4px 0 8px}
+.dl-sec p{color:#c7cbe0;margin:0 0 16px}
+.dl-sec .btn{display:inline-flex;align-items:center;gap:8px}
+.dl-sec .dl-note{display:block;margin-top:10px;font-size:13px;color:#c7cbe0}
+@media (prefers-reduced-motion:reduce){.dl-float{transition:none}.dl-float:hover{transform:none}}
