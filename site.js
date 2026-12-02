@@ -164,11 +164,21 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))close()},true);
 })();
 
-/* ===== v70: company profile video, plays silently while it is on screen ===== */
+/* ===== v71: company profile video. Plays silently while it is on screen; where a device blocks autoplay or asks for
+   reduced motion, the cover (the profile's first slide) stays with a play button; a pause button while it plays ===== */
 (function(){
   var v=document.querySelector('.dl-video'); if(!v) return;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keep the still cover
-  function play(){ if(v.preload!=='auto') v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  if(!('IntersectionObserver' in window)){ play(); return; }
-  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); else if(!v.paused) v.pause(); }); },{threshold:0.35}).observe(v);
+  var box=v.parentNode, b=box.querySelector('.dl-play'), ar=document.documentElement.lang==='ar';
+  var L=ar?{play:'شغّل الفيديو',pause:'أوقف الفيديو مؤقتًا'}:{play:'Play video',pause:'Pause video'};
+  var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches), held=still, seen=false, wait=null;
+  v.muted=true; v.defaultMuted=true; v.playsInline=true;
+  function show(st){ if(!b) return; box.classList.toggle('is-playing',st==='playing'); box.classList.toggle('is-paused',st==='paused'); b.hidden=false; b.setAttribute('aria-label',st==='playing'?L.pause:L.play); }
+  function stop(){ held=true; clearTimeout(wait); show('paused'); }
+  function play(){ if(v.preload!=='auto') v.preload='auto'; var p=v.play(); if(p&&p.then) p.then(null,function(){ if(v.paused) stop(); });
+    clearTimeout(wait); wait=setTimeout(function(){ if(v.paused&&seen&&!held) stop(); },4000); }  /* blocked without a word: offer the button */
+  v.addEventListener('playing',function(){ held=false; clearTimeout(wait); show('playing'); });
+  if(b) b.addEventListener('click',function(){ if(v.paused){ held=false; play(); } else { v.pause(); stop(); } });
+  if(still) show('paused');
+  if(!('IntersectionObserver' in window)){ seen=true; if(!held) play(); return; }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; if(seen){ if(!held) play(); } else if(!v.paused) v.pause(); }); },{threshold:0.35}).observe(v);
 })();

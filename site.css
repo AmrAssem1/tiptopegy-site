@@ -964,3 +964,17 @@ a.lang-btn{display:inline-block;text-decoration:none}
 .dl-sec .btn{display:inline-flex;align-items:center;gap:8px}
 .dl-sec .dl-note{display:block;margin-top:10px;font-size:13px;color:#c7cbe0}
 @media (prefers-reduced-motion:reduce){.dl-float{transition:none}.dl-float:hover{transform:none}}
+/* ===== v71: play and pause on the company profile video: one small round button in the bottom-left corner ===== */
+.dl-media{position:relative}
+.dl-play{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);cursor:pointer;background:rgba(28,37,70,.88);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.dl-play[hidden]{display:none}
+.dl-play svg{width:20px;height:20px;flex:none}
+.dl-play span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dl-media .i-pause,.dl-media.is-playing .i-play{display:none}
+.dl-media.is-playing .i-pause{display:block}
+.dl-media.is-paused .dl-play{width:auto;height:36px;padding:0 14px 0 10px;border-radius:999px;gap:6px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap}  /* stopped: a small "Play video" label beside the icon */
+.dl-media.is-paused .dl-play span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.dl-media.is-paused .dl-play svg{width:16px;height:16px}
+@media (max-width:600px){.dl-media.is-paused .dl-play{height:32px;font-size:12px;padding:0 12px 0 9px}}
+.dl-play:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (hover:hover){.dl-play:hover{background:var(--pink)}}
