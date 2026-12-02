@@ -68,6 +68,7 @@ EXTRA = {
     "PDF, about 5 MB": "ملف PDF باللغة الإنجليزية، حوالي 5 ميجابايت",
     "Download the TipTop company profile (PDF)": "حمّل الملف التعريفي لتيب توب (PDF)",
     "TipTop company profile cover": "غلاف الملف التعريفي لتيب توب",
+    "TipTop company profile, page by page": "الملف التعريفي لتيب توب صفحة بصفحة",
     "Free soft ice cream machines & premium ingredients": "ماكينات سوفت آيس كريم مجانية وخامات فاخرة",
     "Soft ice cream solutions for your business: machines, premium powders with 100% French ingredients, training and maintenance across Egypt.":
         "سوفت آيس كريم يليق بمشروعك: ماكينات، وبودرة فاخرة بمكونات فرنسية 100%، وتدريب وصيانة في كل مصر.",

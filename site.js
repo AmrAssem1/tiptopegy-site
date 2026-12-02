@@ -163,3 +163,12 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
   box.addEventListener("click",function(e){if(e.target.closest("[data-x]")){close();return}if(e.target.closest(".nscta a"))close();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))close()},true);
 })();
+
+/* ===== v70: company profile video, plays silently while it is on screen ===== */
+(function(){
+  var v=document.querySelector('.dl-video'); if(!v) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keep the still cover
+  function play(){ if(v.preload!=='auto') v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  if(!('IntersectionObserver' in window)){ play(); return; }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); else if(!v.paused) v.pause(); }); },{threshold:0.35}).observe(v);
+})();
