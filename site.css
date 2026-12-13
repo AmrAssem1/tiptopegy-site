@@ -662,6 +662,22 @@ html.ar .nslide.nsoon .nbody{inset:78px 0 auto 0}html.ar .nslide.nsoon img.nlogo
 html.ar .nthumb .ntag{font-size:11.5px}
 }
 
+/* v72 (owner, 13 Dec 2026): a news photo shown whole, never cropped (Canelé): the photo framed beside the text;
+   on phones the photo on top and the title under it (the full text is in Read the story) */
+.nslide.nphoto{background:radial-gradient(55% 85% at 76% 50%,#e8618c40 0%,#e8618c00 70%),linear-gradient(135deg,#141b3a 0%,#1c2546 55%,#2a2f63 100%)}
+.nslide.nphoto::after{display:none}
+.nslide.nphoto img{inset:0 26px 0 auto;margin:auto 0;width:min(46%,428px);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 22px 44px -20px #000d;transform:none}
+.nslide.nphoto.on img{animation:nphotoin .9s ease both}
+@keyframes nphotoin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.nslide.nphoto .nbody{max-width:calc(54% - 30px)}
+html.ar .nslide.nphoto img{inset:0 auto 0 26px}
+@media (max-width:900px){
+.nslide.nphoto img{inset:18px 0 auto 0;margin:0 auto;width:min(60%,230px)}
+.nslide.nphoto .nbody{max-width:none;padding:16px 22px 22px}
+.nslide.nphoto p{display:none}
+html.ar .nslide.nphoto img{inset:18px 0 auto 0}}
+@media (prefers-reduced-motion:reduce){.nslide.nphoto.on img{animation:none}}
+
 /* ===== Product showcase (machines & flavors): floating product, colour blob, picker ===== */
 .show{position:relative;display:grid;grid-template-columns:1.1fr .9fr;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 28px 70px rgba(28,37,70,.12);isolation:isolate}
 .show .stage{position:relative;overflow:hidden;min-height:560px;background:#f4f4f7;--rx:4deg;--ry:-12deg}

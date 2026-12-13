@@ -131,7 +131,7 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
   var btns=document.querySelectorAll(".nread");if(!btns.length)return;
   var R=((document.currentScript||{}).src||"").replace(/[^\/]*$/,""); /* the site folder, also from the Arabic pages */
   var S={
-    canele:{tag:"Christmas",date:"13 December 2026",title:"Canel\u00e9's Christmas edition, topped with TipTop soft serve",hero:R+"img/news-canele.webp",heroFit:"",
+    canele:{tag:"Christmas",date:"13 December 2026",title:"Canel\u00e9's Christmas edition, topped with TipTop soft serve",hero:R+"img/news-canele.webp",heroFit:"contain",
       body:["Canel\u00e9 P\u00e2tisserie has launched its Christmas edition: Brownies with Chocolate Fudge, crowned with a swirl of TipTop soft serve.",
             "Canel\u00e9 serves soft serve made with TipTop powders on TipTop machines.",
             "Congratulations to the Canel\u00e9 team on the new Christmas edition."],
