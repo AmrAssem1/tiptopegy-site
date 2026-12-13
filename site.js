@@ -1,7 +1,7 @@
 /* shared: rotating announcement bar, menu drawer, image zoom */
 (function(){
   var NEWS=/index\.html$|\/$/.test(location.pathname)||location.pathname===""?"#news":"index.html#news";
-  var msgs=[{t:"Get a soft serve machine at no charge with our consignment deal"},{t:"Willy's \u00d7 Nutella: a first for the region",n:1},{t:"Buy a machine and get 100% maintenance and spare parts coverage"},{t:"Drip by Tortina is now open in District 5",n:1},{t:"1 pack + 2 liters of water = 30 scoops of soft serve"},{t:"New One Hand machines arrive at the end of February",n:1},{t:"Training and monthly maintenance by the TipTop team"}],a=0,t=document.getElementById("aText");
+  var msgs=[{t:"Get a soft serve machine at no charge with our consignment deal"},{t:"Canel\u00e9's Christmas edition, topped with TipTop soft serve",n:1},{t:"Willy's \u00d7 Nutella: a first for the region",n:1},{t:"Buy a machine and get 100% maintenance and spare parts coverage"},{t:"Drip by Tortina is now open in District 5",n:1},{t:"1 pack + 2 liters of water = 30 scoops of soft serve"},{t:"New One Hand machines arrive at the end of February",n:1},{t:"Training and monthly maintenance by the TipTop team"}],a=0,t=document.getElementById("aText");
   function render(m){t.textContent="";if(m.n){var l=document.createElement("a");l.className="anews";l.href=NEWS;var b=document.createElement("b");b.textContent="News";l.appendChild(b);l.appendChild(document.createTextNode(m.t));t.appendChild(l)}else t.textContent=m.t}
   function show(d){a=(a+d+msgs.length)%msgs.length;t.style.opacity=0;setTimeout(function(){render(msgs[a]);t.style.opacity=1},200)}
   document.getElementById("aPrev").onclick=function(){show(-1)};document.getElementById("aNext").onclick=function(){show(1)};
@@ -131,6 +131,11 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
   var btns=document.querySelectorAll(".nread");if(!btns.length)return;
   var R=((document.currentScript||{}).src||"").replace(/[^\/]*$/,""); /* the site folder, also from the Arabic pages */
   var S={
+    canele:{tag:"Christmas",date:"13 December 2026",title:"Canel\u00e9's Christmas edition, topped with TipTop soft serve",hero:R+"img/news-canele.webp",heroFit:"",
+      body:["Canel\u00e9 P\u00e2tisserie has launched its Christmas edition: Brownies with Chocolate Fudge, crowned with a swirl of TipTop soft serve.",
+            "Canel\u00e9 serves soft serve made with TipTop powders on TipTop machines.",
+            "Congratulations to the Canel\u00e9 team on the new Christmas edition."],
+      gal:[R+"img/news-canele.webp"],cta:["Partner with us","#contact"]},
     willys:{tag:"Partnership",date:"29 September 2026",title:"Willy's \u00d7 Nutella: a first for the region",hero:R+"img/news-willys-2.webp",heroFit:"",
       body:["Willy's has teamed up with Ferrero in Nutella's first official collaboration with a local brand in the Middle East and North Africa.",
             "The result is Nutella and Kinder Bueno soft serve, made with TipTop's recipe and materials: the same French-ingredient powders we supply to our partners across Egypt.",

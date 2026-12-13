@@ -588,7 +588,7 @@ html.ar .ntag{letter-spacing:0;font-size:12px}
 .nslide.nsoon.on img{animation:nkbm 7s ease-out forwards}
 .nslide.nsoon .nbody{inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:58%}
 .nslide.nsoon h3{color:var(--navy)}.nslide.nsoon p{color:#4a4f68}.nslide.nsoon .ntag{background:var(--navy)}
-.nthumbs{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+.nthumbs{display:grid;grid-template-rows:repeat(4,1fr);gap:12px}
 .nthumb{position:relative;display:flex;gap:12px;align-items:center;text-align:start;padding:12px;border-radius:20px;border:1px solid #ffffff22;background:#ffffff10;color:#fff;font:inherit;cursor:pointer;overflow:hidden;transition:background .3s,border-color .3s,transform .3s}
 .nthumb:hover{transform:translateX(-3px)}
 .nthumb.on{background:#ffffff22;border-color:#f48fb1}
@@ -642,11 +642,11 @@ html.ar .nslide.nsoon img.nlogo{inset:22px 30px auto auto}
 html.ar .nslide.nsoon .nwm{inset:-12% -6% auto auto}}
 @media (max-width:900px){html.ar .nslide.nsoon .nbody{inset:92px 0 auto 0}html.ar .nslide.nsoon img.nlogo{inset:30px 20px auto auto}}
 @media (prefers-reduced-motion:reduce){.nslide.on img,.nslide.on .nbody>*,.nslide.nsoon .nring{animation:none}}
-/* phone: three soft story circles under the stage */
+/* phone: four soft story circles under the stage */
 @media (max-width:900px){
 .nslides{height:470px}
-.nthumbs{position:static;display:flex;justify-content:center;gap:26px;margin-top:16px}
-.nthumb,.nthumb.on{flex:none;width:76px;height:auto;display:block;padding:0;border:0;border-radius:0;background:none;text-align:center;overflow:visible;opacity:.62;transition:opacity .4s}
+.nthumbs{position:static;display:flex;justify-content:center;gap:12px;margin-top:16px}
+.nthumb,.nthumb.on{flex:none;width:72px;height:auto;display:block;padding:0;border:0;border-radius:0;background:none;text-align:center;overflow:visible;opacity:.62;transition:opacity .4s}
 .nthumb.on{opacity:1}
 .nthumb:hover{transform:none}
 .nthumb>img{display:block;width:58px;height:58px;margin:0 auto;border-radius:50%;object-fit:cover;padding:0;border:2px solid #0b122b;box-shadow:0 0 0 2px #ffffff40;transition:box-shadow .4s,transform .4s}
@@ -654,7 +654,7 @@ html.ar .nslide.nsoon .nwm{inset:-12% -6% auto auto}}
 .nthumb.nsoon>img{object-fit:contain;padding:4px;background:linear-gradient(135deg,#1c2546,#2a2f63)}
 .nthumb>span{display:block;padding:9px 0 0}
 .nthumb b{display:none}
-.nthumb .ntag{display:block;font-size:9.5px;letter-spacing:.06em;margin:0;color:#d6d9ea;white-space:nowrap}
+.nthumb .ntag{display:block;font-size:9px;letter-spacing:.03em;margin:0;color:#d6d9ea;white-space:nowrap}
 .nthumb.on .ntag{color:#f8b6c9}
 .nbar{position:static;display:block;width:26px;height:3px;margin:7px auto 0;border-radius:3px;background:#ffffff26;overflow:hidden}.nbar i{background:#f48fb1}
 .nslide.nsoon img{height:36%}.nslide.nsoon .nbody{inset:78px 0 auto 0}.nslide.nsoon img.nlogo{inset:20px auto auto 20px}
