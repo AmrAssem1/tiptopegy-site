@@ -9,7 +9,8 @@ Run after changing any English page or the dictionary in i18n.js:
 2. Arabic pages in ar/: rebuilt from the English pages. Text is translated with the
    dictionary in i18n.js (the one the browser uses for text that scripts add later) plus
    EXTRA below. Links between pages stay inside ar/; images, styles and scripts point one
-   folder up. The privacy page takes its Arabic text from _tools/privacy.ar.html.
+   folder up. Pages with a hand-written Arabic version (_tools/<page>.ar.html: privacy,
+   soft-ice-cream-machine, soft-ice-cream-powder) take their Arabic main text from it.
 3. sitemap.xml: every page in both languages.
 
 It prints any English text left untranslated on the Arabic pages.
@@ -26,27 +27,39 @@ import sys
 
 SITE = "https://tiptopegy.com"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "offer.html", "flavors.html", "privacy.html"]
+PAGES = ["index.html", "offer.html", "flavors.html", "soft-ice-cream-machine.html", "soft-ice-cream-powder.html", "privacy.html"]
 
 # Title and description of every page, in English and Arabic (what Google shows).
 META = {
     "index.html": {
-        "en": ("Free Soft Ice Cream Machines & Premium Ingredients | TipTop",
-               "Free soft serve machines for cafés and restaurants across Egypt, with premium soft ice cream mix made from 100% French ingredients. Request a call back."),
-        "ar": ("ماكينات سوفت آيس كريم مجانية وخامات فاخرة | تيب توب",
-               "ماكينة سوفت آيس كريم مجانًا لمطعمك أو الكافيه في كل مصر، مع خامات سوفت آيس كريم فاخرة بمكونات فرنسية 100%. اطلب مكالمة الآن."),
+        "en": ("Soft Ice Cream Machine Free & Soft Serve Powder in Egypt | TipTop",
+               "Get a free soft ice cream machine for your café or restaurant in Egypt, with soft serve powder in vanilla, chocolate and milk, 100% French ingredients."),
+        "ar": ("ماكينة سوفت ايس كريم مجانًا وبودرة سوفت | تيب توب",
+               "مكنة سوفت ايس كريم مجانًا لمحلك في مصر، وبودر سوفت آيس كريم فانيليا وشيكولاتة بمكونات فرنسية 100%. اطلب مكالمة."),
     },
     "offer.html": {
-        "en": ("Soft Serve Machines: Free on Consignment or to Buy | TipTop",
-               "Floor, over-counter and one-hand soft ice cream machines. Take one at no charge and pay only for the mix you use, or buy your own. Maintenance and training included."),
-        "ar": ("ماكينات سوفت آيس كريم مجانًا بنظام الأمانة أو للشراء | تيب توب",
-               "ماكينات سوفت آيس كريم أرضية وكاونتر وذراع واحد. خُد الماكينة مجانًا وادفع تمن الخامات اللي بتستخدمها بس، أو اشتري ماكينتك. صيانة وتدريب من تيب توب."),
+        "en": ("Soft Serve Machines & Deals: Free on Consignment or to Buy | TipTop",
+               "Floor, over counter and one hand soft ice cream machines in Egypt. Take one free on consignment and pay only for the powder you use, or buy your own. Maintenance included."),
+        "ar": ("ماكينات سوفت ايس كريم مجانًا بنظام الأمانة أو للشراء | تيب توب",
+               "مكنة سوفت آيس كريم أرضية أو كاونتر أو يد واحدة في مصر. استلمها مجانًا بنظام الأمانة وادفع فقط ثمن البودرة، أو اشترِ ماكينتك والصيانة علينا."),
     },
     "flavors.html": {
-        "en": ("Soft Serve Mix & Flavors, 100% French Ingredients | TipTop",
-               "Premium soft ice cream powders, vanilla, chocolate and milk, made in Egypt with 100% French ingredients. Mix with water only: one pack, 2 liters, 30 scoops."),
-        "ar": ("خامات ونكهات سوفت آيس كريم بمكونات فرنسية 100% | تيب توب",
-               "بودرة سوفت آيس كريم فاخرة بالفانيليا والشوكولاتة والحليب، مصنوعة في مصر بمكونات فرنسية 100%. تتخلط بالمية بس: الكيس + 2 لتر مية = 30 حصة."),
+        "en": ("Soft Serve Flavors: Vanilla, Chocolate & Milk Powder | TipTop",
+               "Soft ice cream powder (soft serve mix) in vanilla, chocolate and a milk base, made in Egypt with 100% French ingredients. Water only: 1 pack + 2 liters = 30 scoops."),
+        "ar": ("نكهات بودرة السوفت: فانيليا وشوكولاتة وحليب | تيب توب",
+               "بودر سوفت ايس كريم فانيلا وشيكولاتة وقاعدة حليب، صناعة مصرية بمكونات فرنسية 100%. تُخلط بالماء فقط: كيس واحد + 2 لتر ماء = 30 حصة."),
+    },
+    "soft-ice-cream-machine.html": {
+        "en": ("Soft Ice Cream Machine in Egypt: Free or to Buy | TipTop",
+               "Soft ice cream machines (soft serve machines) for cafés and restaurants in Egypt: floor, over counter and one hand. Get one free on consignment or buy your own, with maintenance."),
+        "ar": ("ماكينة سوفت ايس كريم في مصر مجانًا أو للشراء | تيب توب",
+               "ماكينة سوفت آيس كريم (مكنة سوفت) للكافيهات والمطاعم في مصر: أرضية وكاونتر ويد واحدة. استلمها مجانًا بنظام الأمانة أو اشترِ ماكينتك، والصيانة علينا."),
+    },
+    "soft-ice-cream-powder.html": {
+        "en": ("Soft Ice Cream Powder & Mix: Vanilla, Chocolate | TipTop",
+               "Soft serve powder (soft ice cream mix) in vanilla, chocolate and a milk base, made in Egypt with 100% French ingredients. Water only: 1 pack + 2 liters = 30 scoops."),
+        "ar": ("بودرة وخامات سوفت ايس كريم فانيليا وشوكولاتة | تيب توب",
+               "بودر سوفت آيس كريم فانيلا وشيكولاتة وقاعدة حليب، صناعة مصرية بمكونات فرنسية 100%. تُخلط بالماء فقط: كيس واحد + 2 لتر ماء = 30 حصة."),
     },
     "privacy.html": {
         "en": ("Privacy | TipTop",
@@ -75,12 +88,12 @@ EXTRA = {
     "Soft serve machines: free on consignment or to buy": "ماكينات سوفت آيس كريم مجانًا بنظام الأمانة أو للشراء",
     "Privacy": "الخصوصية",
     # image descriptions (Google Images and screen readers)
-    "TipTop floor machine": "ماكينة سوفت آيس كريم أرضية من تيب توب",
-    "TipTop over counter machine": "ماكينة سوفت آيس كريم كاونتر من تيب توب",
-    "TipTop one hand machine": "ماكينة سوفت آيس كريم ذراع واحد من تيب توب",
-    "TipTop Vanilla soft serve powder bag": "كيس بودرة سوفت آيس كريم فانيليا من تيب توب",
-    "TipTop Chocolate soft serve powder bag": "كيس بودرة سوفت آيس كريم شوكولاتة من تيب توب",
-    "TipTop Milk soft serve powder bag": "كيس بودرة سوفت آيس كريم حليب من تيب توب",
+    "TipTop floor soft ice cream machine": "ماكينة سوفت ايس كريم أرضية من تيب توب",
+    "TipTop over counter soft ice cream machine": "مكنة سوفت ايس كريم كاونتر من تيب توب",
+    "TipTop one hand soft serve machine": "ماكينة آيس كريم سوفت يد واحدة من تيب توب",
+    "TipTop vanilla soft serve powder, soft ice cream mix": "بودرة سوفت ايس كريم فانيليا من تيب توب",
+    "TipTop chocolate soft serve powder, soft ice cream mix": "بودر سوفت آيس كريم شيكولاتة من تيب توب",
+    "TipTop milk base soft serve powder": "بودرة سوفت ايس كريم بالحليب من تيب توب",
     "TipTop soft serve at the brands we serve": "سوفت آيس كريم تيب توب لدى العلامات التي نخدمها",
 }
 
@@ -173,7 +186,7 @@ RAW = {"script", "style"}
 TAG = re.compile(r"<!--.*?-->|<![^>]*>|</?([A-Za-z][^\s/>]*)((?:\s+[^\s\"'=<>`/]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s\"'=<>`]+))?)*)\s*(/?)>", re.S)
 ATTR_TR = ("aria-label", "alt", "title", "placeholder")
 ATTR_URL = ("href", "src", "poster", "data-zoom")
-PAGE_LINK = re.compile(r"^(?:index|offer|flavors|privacy)\.html(?:[?#].*)?$")
+PAGE_LINK = re.compile(r"^(?:index|offer|flavors|soft-ice-cream-machine|soft-ice-cream-powder|privacy)\.html(?:[?#].*)?$")
 
 
 def norm(v):
@@ -263,9 +276,10 @@ def arabic(page, en, d, missing):
     s = set_head(s, page, "ar")
     i = s.index('<link rel="stylesheet" href="site.css')
     s = s[:i] + CAIRO + s[i:]
-    if page == "privacy.html":
-        main = (ROOT / "_tools" / "privacy.ar.html").read_text(encoding="utf-8").strip()
-        s = one(r"<main>.*?</main>", main, s, "privacy main")
+    hand = ROOT / "_tools" / (page[:-len(".html")] + ".ar.html")   # pages whose Arabic text is written by hand
+    if hand.exists():
+        main = hand.read_text(encoding="utf-8").strip()
+        s = one(r"<main>.*?</main>", main, s, page + " main")
     return translate(s, d, missing)
 
 
