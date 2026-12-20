@@ -12,7 +12,8 @@
   dr.addEventListener("click",function(e){if(e.target.hasAttribute("data-close")||e.target.tagName==="A")open(false)});
   var lb=document.getElementById("lb");
   if(lb){var li=lb.querySelector("img");
-    document.addEventListener("click",function(e){var z=e.target.closest("[data-zoom]");if(!z)return;e.preventDefault();li.src=z.getAttribute("data-zoom");li.alt=z.getAttribute("data-alt")||"";lb.classList.add("open")});
+    var zoom=function(z){var zi=z.querySelector("img");li.src=z.getAttribute("data-zoom");li.alt=z.getAttribute("data-alt")||(zi&&zi.alt)||"";lb.classList.add("open")};window.ttZoom=zoom;
+    document.addEventListener("click",function(e){var z=e.target.closest("[data-zoom]");if(!z)return;e.preventDefault();zoom(z)});
     lb.addEventListener("click",function(e){if(e.target!==li){lb.classList.remove("open");li.removeAttribute("src")}})}
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){open(false);if(lb)lb.classList.remove("open")}});
 })();
@@ -45,6 +46,8 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
     else if(h.indexOf("wa.me")>-1)ev("contact_whatsapp");
     else if(h.indexOf("mailto:")===0)ev("contact_email");
     else if(h.indexOf("instagram.com")>-1)ev("open_instagram");
+    else if(h.indexOf("facebook.com")>-1)ev("open_facebook");
+    else if(h.indexOf("youtube.com")>-1)ev("open_youtube");
     else if(h.indexOf("maps.app.goo.gl")>-1||h.indexOf("google.com/maps")>-1)ev("open_factory_map");
     else if(h.indexOf("#contact")>-1)ev("partner_with_us");
     else if(a.classList.contains("share-float"))ev("share_website");
@@ -76,7 +79,7 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
   var shows=document.querySelectorAll(".show");if(!shows.length)return;
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   [].forEach.call(shows,function(sh){
-    var stage=sh.querySelector(".stage"),pms=sh.querySelectorAll(".pm"),panes=sh.querySelectorAll(".pane"),picks=sh.querySelectorAll(".pick"),dots=sh.querySelectorAll(".dots i"),
+    var stage=sh.querySelector(".stage"),pms=sh.querySelectorAll(".pm"),panes=sh.querySelectorAll(".pane"),picks=sh.querySelectorAll(".pick"),dots=sh.querySelectorAll(".dots i"),rps=sh.querySelectorAll(".rp"),
         big=sh.querySelector(".bigword .bw"),cnt=sh.querySelector(".bigword small"),n=pms.length,cur=0,busy=false,timer=null,idle=0;
     function meta(i){var d=(sh.getAttribute("data-c"+i)||"").split("|");return {c1:d[0],c2:d[1],ink:d[2],big:d[3],count:d[4]}}
     function go(i,user){
@@ -90,6 +93,7 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
       [].forEach.call(panes,function(p,k){p.classList.toggle("on",k===i)});
       [].forEach.call(picks,function(p,k){p.classList.toggle("on",k===i);p.setAttribute("aria-selected",k===i?"true":"false")});
       [].forEach.call(dots,function(d,k){d.classList.toggle("on",k===i)});
+      [].forEach.call(rps,function(r,k){r.classList.toggle("on",k===i)});
       if(user)idle=Date.now()+20000;
     }
     [].forEach.call(picks,function(p,k){p.setAttribute("role","tab");p.addEventListener("click",function(){go(k,true)});if(sh.classList.contains("cshow"))p.addEventListener("mouseenter",function(){go(k,true)})});
@@ -101,7 +105,7 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
     var sx=null;stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
     stage.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1),true)},{passive:true});
     stage.addEventListener("click",function(){go(cur+1,true)});
-    [].forEach.call(stage.querySelectorAll("a"),function(a){a.addEventListener("click",function(e){e.stopPropagation()})});
+    [].forEach.call(stage.querySelectorAll("a"),function(a){a.addEventListener("click",function(e){e.stopPropagation();if(a.hasAttribute("data-zoom")&&window.ttZoom){e.preventDefault();window.ttZoom(a);idle=Date.now()+20000}})});
     /* auto-rotate while visible, pausing after the visitor interacts */
     var seen=false;
     if("IntersectionObserver" in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(sh)}else seen=true;

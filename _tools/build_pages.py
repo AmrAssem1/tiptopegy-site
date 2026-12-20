@@ -98,6 +98,9 @@ EXTRA = {
 }
 
 OG_ALT = {"en": "TipTop logo", "ar": "شعار تيب توب"}
+# pages whose share picture is not the logo
+OG_ALT_PAGE = {"soft-ice-cream-machine.html": {"en": "TipTop soft ice cream machines: one hand, floor and over counter",
+                                               "ar": "ماكينات سوفت ايس كريم من تيب توب: يد واحدة وأرضية وكاونتر"}}
 CAIRO = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">\n')
@@ -156,7 +159,7 @@ def set_head(s, page, lang):
     s = one(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc_attr(title)}">', s, "og:title")
     s = one(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc_attr(desc)}">', s, "og:description")
     s = one(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url(page, lang)}">', s, "og:url")
-    s = one(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{OG_ALT[lang]}">', s, "og:image:alt")
+    s = one(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{OG_ALT_PAGE.get(page, OG_ALT)[lang]}">', s, "og:image:alt")
     # canonical and language links, right after the description
     s = re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>\n', "", s)
     links = (f'<link rel="canonical" href="{url(page, lang)}">\n'
@@ -186,7 +189,7 @@ RAW = {"script", "style"}
 TAG = re.compile(r"<!--.*?-->|<![^>]*>|</?([A-Za-z][^\s/>]*)((?:\s+[^\s\"'=<>`/]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s\"'=<>`]+))?)*)\s*(/?)>", re.S)
 ATTR_TR = ("aria-label", "alt", "title", "placeholder")
 ATTR_URL = ("href", "src", "poster", "data-zoom")
-PAGE_LINK = re.compile(r"^(?:index|offer|flavors|soft-ice-cream-machine|soft-ice-cream-powder|privacy)\.html(?:[?#].*)?$")
+PAGE_LINK = re.compile(r"^(?:index|offer|flavors|soft-ice-cream-machine|soft-ice-cream-powder|privacy|articles|free-soft-ice-cream-machine|how-to-choose-soft-ice-cream-machine|how-to-prepare-soft-serve-powder|soft-ice-cream-machine-cleaning)\.html(?:[?#].*)?$")
 
 
 def norm(v):
@@ -235,6 +238,10 @@ def translate(s, d, missing):
                 if a in ATTR_URL:
                     v2 = esc_attr(fix_url(html.unescape(v)))
                     return f" {a}={q}{v2}{q}"
+                if a == "srcset":  # "img/a.webp 200w, img/b.webp 968w"
+                    parts = [p.strip().split(" ", 1) for p in html.unescape(v).split(",")]
+                    v2 = ", ".join(" ".join([fix_url(p[0])] + p[1:]) for p in parts)
+                    return f" {a}={q}{esc_attr(v2)}{q}"
                 if a in ATTR_TR and in_body and not skip:
                     k = norm(html.unescape(v))
                     if k in d:
@@ -284,6 +291,12 @@ def arabic(page, en, d, missing):
 
 
 def sitemap(today):
+    old = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+    if old.count("<url>") > 2 * len(PAGES):  # more pages than this script builds: keep them all
+        for page in PAGES:
+            for lang in ("en", "ar"):
+                old = re.sub(r"(<loc>" + re.escape(url(page, lang)) + r"</loc>\s*<lastmod>)[^<]*", lambda m: m.group(1) + today, old)
+        return old
     rows = []
     for page in PAGES:
         for lang in ("en", "ar"):
