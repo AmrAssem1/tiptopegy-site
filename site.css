@@ -1025,7 +1025,7 @@ a.lang-btn{display:inline-block;text-decoration:none}
 .menu-btn span{background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
 .top .lang-btn{background:transparent;border-color:#ffffff59;color:#fff}
 .top .btn.dark{background:var(--pink);border-color:var(--pink);box-shadow:var(--glow)}
-.top .logo img{height:66px;margin:-9px -10px}
+.top .logo img{height:66px;width:71px;max-width:none;margin:-9px -10px}
 .top nav .btn{white-space:nowrap}
 /* neon buttons and accents */
 .btn.pink,.dl-float,.nbtn{box-shadow:var(--glow)}
@@ -1045,5 +1045,5 @@ footer a{color:#cbc3ea}
 footer a:hover{color:#fff}
 footer h4{color:#fff}
 footer .copy{color:#b0a8d2;border-top-color:#ffffff1f}
-footer .logo img{height:84px;margin:-8px 0 4px -10px}
+footer .logo img{height:84px;width:90px;max-width:none;margin:-8px 0 4px -10px}
 html.ar footer .logo img{margin:-8px -10px 4px 0}
