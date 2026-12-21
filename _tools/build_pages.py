@@ -71,6 +71,36 @@ META = {
 
 # Text that exists only in the pages (scripts never add it), so it is not in i18n.js.
 EXTRA = {
+    # the machines and flavors story on the home page
+    ">All machines": ">كل الماكينات",
+    ">Full details": ">كل التفاصيل",
+    "Playing. Scroll to go faster": "يعمل تلقائيًا. مرّر للإسراع",
+    "Pause": "إيقاف مؤقت",
+    "Choose a machine": "اختر الماكينة",
+    "Flavors and mixing": "النكهات وطريقة التحضير",
+    ">How to mix": ">طريقة التحضير",
+    ">All flavors": ">كل النكهات",
+    "Pour": "الإضافة",
+    "Mix": "الخلط",
+    "Pull": "السحب",
+    "Serve": "التقديم",
+    "Just add water.": "فقط أضف الماء.",
+    "1 pack + 2 liters of water. No milk needed.": "كيس واحد + 2 لتر ماء. دون حاجة إلى حليب.",
+    "10 minutes.": "10 دقائق.",
+    "Mix until smooth. Every ingredient in our powders is imported from France, even the milk.": "اخلط حتى يصبح القوام ناعمًا. جميع مكوناتنا مستوردة من فرنسا، حتى الحليب.",
+    "min": "دقيقة",
+    "Pull the handle.": "اسحب الذراع.",
+    "Fill the machine and pull. We install it at your place and keep it maintained.": "املأ الماكينة واسحب الذراع. نركّبها في مكانك ونتولى صيانتها.",
+    "Serve the swirl.": "قدّم السوفت.",
+    "scoops of 100 g from 1 pack": "حصة (100 جم) من كيس واحد",
+    "Flavor": "النكهة",
+    "Steps": "الخطوات",
+    "Choose a flavor": "اختر النكهة",
+    "A cup of TipTop soft serve with the TipTop logo": "كوب سوفت آيس كريم بشعار تيب توب",
+    "A TipTop powder pack pouring into a glass jug of water": "كيس بودرة تيب توب يُسكب في إبريق ماء",
+    "The soft serve mix spinning in the jar of a blender": "خليط السوفت آيس كريم داخل الخلاط",
+    "A TipTop floor soft serve machine filling a cup": "ماكينة تيب توب الأرضية تملأ كوبًا",
+    "A cup of soft serve with the TipTop logo, ready to serve": "كوب سوفت آيس كريم بشعار تيب توب جاهز للتقديم",
     # company profile download (floating button and home section)
     "Company profile": "الملف التعريفي",
     "Company profile 2026": "الملف التعريفي 2026",
@@ -187,7 +217,7 @@ def set_head(s, page, lang):
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 RAW = {"script", "style"}
 TAG = re.compile(r"<!--.*?-->|<![^>]*>|</?([A-Za-z][^\s/>]*)((?:\s+[^\s\"'=<>`/]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s\"'=<>`]+))?)*)\s*(/?)>", re.S)
-ATTR_TR = ("aria-label", "alt", "title", "placeholder")
+ATTR_TR = ("aria-label", "alt", "title", "placeholder", "data-alt")
 ATTR_URL = ("href", "src", "poster", "data-zoom")
 PAGE_LINK = re.compile(r"^(?:index|offer|flavors|soft-ice-cream-machine|soft-ice-cream-powder|privacy|articles|free-soft-ice-cream-machine|how-to-choose-soft-ice-cream-machine|how-to-prepare-soft-serve-powder|soft-ice-cream-machine-cleaning)\.html(?:[?#].*)?$")
 

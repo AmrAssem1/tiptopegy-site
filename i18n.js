@@ -203,7 +203,7 @@
     "Call or message us and our team will help you choose the machine and the deal that fit your place.":"اتصل بنا أو راسلنا، وفريقنا يساعدك في اختيار الماكينة ونظام التعاقد الأنسب لمكانك.",
     "Call":"اتصال","WhatsApp":"واتساب","Instagram":"إنستجرام","Email":"البريد الإلكتروني",
     "Our factory":"مصنعنا","Get directions on Google Maps":"افتح الموقع على خرائط جوجل",
-    "Premium soft ice cream solutions: machines, powders, training and support.":"حلول متكاملة للسوفت آيس كريم: ماكينات، خامات، تدريب ودعم.",
+    "Complete soft ice cream solutions for your business, from machines and premium powders to training and after-sales support.":"حلول متكاملة للسوفت آيس كريم لمشروعك، من الماكينات والبودرة الفاخرة إلى التدريب وخدمة ما بعد البيع.",
     "Explore":"روابط سريعة","Contact":"تواصل معنا","Factory":"المصنع","Get directions":"الموقع على الخريطة","Follow":"تابعنا",
     "© 2026 TipTop · Soft ice cream solutions":"جميع الحقوق محفوظة لـ تيب توب © 2026",
     "Chat with TipTop on WhatsApp":"تحدث مع تيب توب على واتساب",
