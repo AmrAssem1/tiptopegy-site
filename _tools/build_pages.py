@@ -71,6 +71,30 @@ META = {
 
 # Text that exists only in the pages (scripts never add it), so it is not in i18n.js.
 EXTRA = {
+    # the machine dimensions gallery and the blender mixing steps in the articles
+    "The three TipTop machines and their dimensions": "ماكينات تيب توب الثلاث ومقاساتها",
+    "Measure your counter before you choose. Here are the three soft ice cream machines we supply in Egypt, drawn with their exact width, depth and height in millimetres.": "قِس الكاونتر قبل الاختيار. هذه هي ماكينات السوفت آيس كريم الثلاث التي نوفرها في مصر، مرسومة بالعرض والعمق والارتفاع بالمليمتر.",
+    "Stands on the floor. Our highest capacity machine, built to run all day in busy shops and food courts.": "تقف على الأرض. أعلى ماكيناتنا سعة، مصممة للعمل طوال اليوم في المحلات المزدحمة والفود كورت.",
+    "Sits on your counter. The same three flavor power, ideal for restaurants, dessert shops and cafés.": "توضع على الكاونتر. نفس قوة الثلاث نكهات، مثالية للمطاعم ومحلات الحلويات والكافيهات.",
+    "Only 230 mm wide. Made for tight counters, kiosks and small cafés that serve one flavor.": "بعرض 230 مم فقط. مصممة للكاونترات الضيقة والأكشاك والكافيهات الصغيرة التي تقدم نكهة واحدة.",
+    "Dimensions 555 × 760 × 1350 mm": "المقاس 555 × 760 × 1350 مم",
+    "Dimensions 555 × 760 × 780 mm": "المقاس 555 × 760 × 780 مم",
+    "Dimensions 230 × 650 × 720 mm": "المقاس 230 × 650 × 720 مم",
+    "3 flavors: 2 plus a twist": "3 نكهات: نكهتان بالإضافة إلى الخلط بينهما",
+    "TipTop floor soft ice cream machine with its dimensions: 555 × 760 × 1350 mm": "ماكينة سوفت آيس كريم أرضية من تيب توب بمقاساتها: 555 × 760 × 1350 مم",
+    "TipTop over counter soft ice cream machine with its dimensions: 555 × 760 × 780 mm": "ماكينة سوفت آيس كريم كاونتر من تيب توب بمقاساتها: 555 × 760 × 780 مم",
+    "TipTop one hand soft serve machine with its dimensions: 230 × 650 × 720 mm": "ماكينة سوفت آيس كريم ون هاند من تيب توب بمقاساتها: 230 × 650 × 720 مم",
+    "How to mix TipTop powder in a blender": "طريقة خلط بودرة تيب توب في الخلاط",
+    "One pack (1 kg) of TipTop powder and 2 litres of water make the mix for your machine. A jug blender is the fastest way to get it smooth, and it takes 10 minutes.": "كيس واحد (1 كجم) من بودرة تيب توب مع 2 لتر ماء يكوّنان الخليط الجاهز للماكينة. الخلاط ذو الإبريق هو أسرع طريقة للحصول على قوام ناعم، ويستغرق 10 دقائق.",
+    "Measure the water": "قِس الماء",
+    "Pour 2 litres of cold drinking water into the blender jar. Water only, no milk: the milk is already in the powder, imported from France.": "اسكب 2 لتر من ماء الشرب البارد في إبريق الخلاط. ماء فقط بدون لبن: اللبن موجود بالفعل داخل البودرة، والمستوردة من فرنسا.",
+    "Add the powder and blend": "أضف البودرة واخلط",
+    "Add 1 pack (1 kg) of TipTop powder and blend for 10 minutes, until the mix is smooth with no lumps. A jug blender gives the best texture.": "أضف كيسًا واحدًا (1 كجم) من بودرة تيب توب واخلط لمدة 10 دقائق حتى يصبح الخليط ناعمًا بدون تكتلات. الخلاط ذو الإبريق يعطي أفضل قوام.",
+    "Rest, then pour into the machine": "اتركه يرتاح ثم اسكبه في الماكينة",
+    "Let the mix rest cold for a few minutes, pour it into the machine hopper, and serve once the machine reaches temperature.": "اترك الخليط ليرتاح باردًا بضع دقائق، ثم اسكبه في خزان الماكينة، وقدّمه بمجرد وصول الماكينة لدرجة الحرارة.",
+    "A pack of TipTop soft ice cream powder poured into a jug of cold water": "كيس بودرة سوفت آيس كريم من تيب توب يُسكب في إبريق ماء بارد",
+    "TipTop soft serve powder mixed with water in a blender": "بودرة سوفت آيس كريم تيب توب مخلوطة مع الماء في الخلاط",
+    "A cup of TipTop soft serve made from powder mixed with water": "كوب سوفت آيس كريم تيب توب محضَّر من البودرة المخلوطة بالماء",
     # the machines and flavors story on the home page
     ">All machines": ">كل الماكينات",
     ">Full details": ">كل التفاصيل",
