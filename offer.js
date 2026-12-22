@@ -10,7 +10,7 @@
       specs:big.concat([["Dimensions","555 × 760 × 1350 mm"],["Weight","110 kg"]]),mech:bigMech},
     counter:{name:"Over Counter Machine",dim:R+"img/dim-counter.webp?v=5",dimTxt:"555 × 760 × 780 mm",feat:bigFeat,
       specs:big.concat([["Dimensions","555 × 760 × 780 mm"],["Weight","100 kg"]]),mech:bigMech},
-    onehand:{name:"One Hand Machine",dim:R+"img/dim-onehand.webp?v=5",dimTxt:"650 × 230 × 720 mm",feat:["onehand-features"],
+    onehand:{name:"One Hand Machine",dim:R+"img/dim-onehand.webp?v=6",dimTxt:"650 × 230 × 720 mm",feat:["onehand-features"],
       specs:[["Capacity","12–16 L/hour"],["Flavors","1 flavor"],["Rated power","1200 W"],["Voltage","220 V or 110 V"],["Refrigerant","R290 / R404a"],["Cooling","Air cooling"],["Control panel","LED screen"],["Housing","Stainless steel"],["Certification","CE"],["Dimensions","650 × 230 × 720 mm"],["Weight","50 kg"]],
       mech:["Brand-new compressor.","7-inch LCD touch screen.","One-touch defrost function.","Small size.","304 stainless steel hopper and cylinder made as one piece.","No residue left in the feed.","Cone counting and clear-up system."]}
   };

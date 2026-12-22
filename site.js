@@ -150,10 +150,10 @@ document.addEventListener("click",function(e){var c=e.target.closest("[data-m]")
             "Both Drip shops serve soft serve made with TipTop powders on TipTop machines.",
             "Congratulations to the Drip team on the new opening."],
       gal:[R+"img/news-drip.webp?v=2"],cta:["Partner with us","#contact"]},
-    onehand:{tag:"Coming soon",date:"End of February",title:"New One Hand machines arrive at the end of February",hero:R+"img/machine-onehand.webp?v=14",heroFit:"contain",
+    onehand:{tag:"Coming soon",date:"End of February",title:"New One Hand machines arrive at the end of February",hero:R+"img/machine-onehand.webp?v=15",heroFit:"contain",
       body:["Our most compact machine is on its way: one flavor, 1200 W, 50 kg, 650 \u00d7 230 \u00d7 720 mm, made for caf\u00e9s, kiosks and small counters.",
             "Reserve yours now, before the new stock lands."],
-      gal:[R+"img/machine-onehand.webp?v=14",R+"img/feat/onehand-features.webp?v=3"],cta:["Reserve yours","#contact"]}
+      gal:[R+"img/machine-onehand.webp?v=15",R+"img/feat/onehand-features.webp?v=3"],cta:["Reserve yours","#contact"]}
   };
   var box=document.createElement("div");box.className="mdet nstory";box.setAttribute("aria-hidden","true");
   box.innerHTML='<div class="mdet-shade" data-x></div><div class="mdet-panel" role="dialog" aria-modal="true" aria-labelledby="nsTitle"><button class="mdet-x" type="button" data-x aria-label="Close">\u00d7</button><h3 id="nsTitle"></h3><div class="nsbody"></div></div>';
